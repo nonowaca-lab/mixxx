@@ -775,6 +775,12 @@ void LoopingControl::setLoopInToCurrentPosition() {
 
     m_pCOLoopStartPosition->set(loopInfo.startPosition.toEngineSamplePosMaybeInvalid());
 
+    // Rekordbox behavior: loop in and main cue always stay in sync
+    if (loopInfo.startPosition.isValid()) {
+        ControlObject::set(ConfigKey(getGroup(), "cue_point"),
+                loopInfo.startPosition.toEngineSamplePos());
+    }
+
     // start looping
     if (loopInfo.startPosition.isValid() && loopInfo.endPosition.isValid()) {
         setLoopingEnabled(true);

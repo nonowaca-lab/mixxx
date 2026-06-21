@@ -1455,6 +1455,20 @@ void CueControl::cueSet(double value) {
     if (pLoadedTrack) {
         pLoadedTrack->setMainCuePosition(position);
     }
+
+    // Rekordbox behavior: cue and loop in always stay in sync
+    if (position.isValid()) {
+        ControlObject::set(ConfigKey(getGroup(), "loop_start_position"),
+                position.toEngineSamplePos());
+        // Clear loop out if it is now before or at the new cue position
+        const auto loopEndPos =
+                mixxx::audio::FramePos::fromEngineSamplePosMaybeInvalid(
+                        ControlObject::get(ConfigKey(getGroup(), "loop_end_position")));
+        if (loopEndPos.isValid() && loopEndPos <= position) {
+            ControlObject::set(ConfigKey(getGroup(), "loop_end_position"),
+                    mixxx::audio::kInvalidFramePos.toEngineSamplePosMaybeInvalid());
+        }
+    }
 }
 
 void CueControl::cueClear(double value) {
