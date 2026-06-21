@@ -81,7 +81,7 @@ class WaveformRendererSignalBase : public QObject, public WaveformRendererAbstra
     ConstWaveformPointer m_pCachedPeakWaveform;
     float m_cachedTrackPeak;
 
-    bool m_visualizeEqGainbool;
+    bool m_visualizeEqGain;
 
     float m_axesColor_r, m_axesColor_g, m_axesColor_b, m_axesColor_a;
     float m_signalColor_r, m_signalColor_g, m_signalColor_b;

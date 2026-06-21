@@ -9,6 +9,84 @@
 
 namespace waveformOverviewRenderer {
 
+void drawWaveformPartAudioViz(
+        QPainter* pPainter,
+        ConstWaveformPointer pWaveform,
+        int* start,
+        int end,
+        bool mono) {
+    ScopedTimer t(QStringLiteral("waveformOverviewRenderer::drawWaveformPartAudioViz"));
+    int startVal = 0;
+    if (start) {
+        startVal = *start;
+    }
+    QColor color;
+    // audio-viz: frequency-weighted HSV mapping (ported from crates.io/audio-viz).
+    // Bypasses skin color filtering for full spectral color range.
+    auto audioVizColor = [](float low, float mid, float high, QColor& out) {
+        const float eps = 1.0f;
+        const float sum = low + mid + high + eps;
+        // Hue: bass=0 (red), mid=1/3 (green), treble=2/3 (blue)
+        const float hue = (mid * (1.0f / 3.0f) + high * (2.0f / 3.0f)) / sum;
+        const float maxBand = math_max3(low, mid, high);
+        // Saturation: 0=flat noise, 1=pure tone
+        const float sat = math_clamp(1.5f * (maxBand / sum) - 0.5f, 0.0f, 1.0f);
+        // Value: loudness
+        const float val = math_clamp(maxBand / 255.0f, 0.0f, 1.0f);
+        out.setHsvF(static_cast<qreal>(hue),
+                static_cast<qreal>(sat),
+                static_cast<qreal>(val));
+    };
+    if (mono) {
+        const qreal dy = pPainter->deviceTransform().dy();
+        pPainter->resetTransform();
+        pPainter->translate(0, 2 * dy);
+        pPainter->scale(1, -1);
+        for (int i = startVal, x = startVal / 2; i < end; i += 2, ++x) {
+            const float all = static_cast<float>(
+                    pWaveform->getAll(i) + pWaveform->getAll(i + 1));
+            if (all <= 0.0f) {
+                continue;
+            }
+            const float low = static_cast<float>(
+                    pWaveform->getLow(i) + pWaveform->getLow(i + 1));
+            const float mid = static_cast<float>(
+                    pWaveform->getMid(i) + pWaveform->getMid(i + 1));
+            const float high = static_cast<float>(
+                    pWaveform->getHigh(i) + pWaveform->getHigh(i + 1));
+            audioVizColor(low, mid, high, color);
+            pPainter->setPen(color);
+            pPainter->drawLine(x, static_cast<int>(all), x, 0);
+        }
+    } else {
+        for (int i = startVal, x = startVal / 2; i < end; i += 2, ++x) {
+            // Left
+            float all = static_cast<float>(pWaveform->getAll(i));
+            if (all > 0.0f) {
+                const float low = static_cast<float>(pWaveform->getLow(i));
+                const float mid = static_cast<float>(pWaveform->getMid(i));
+                const float high = static_cast<float>(pWaveform->getHigh(i));
+                audioVizColor(low, mid, high, color);
+                pPainter->setPen(color);
+                pPainter->drawLine(x, static_cast<int>(-all), x, 0);
+            }
+            // Right
+            all = static_cast<float>(pWaveform->getAll(i + 1));
+            if (all > 0.0f) {
+                const float low = static_cast<float>(pWaveform->getLow(i + 1));
+                const float mid = static_cast<float>(pWaveform->getMid(i + 1));
+                const float high = static_cast<float>(pWaveform->getHigh(i + 1));
+                audioVizColor(low, mid, high, color);
+                pPainter->setPen(color);
+                pPainter->drawLine(x, 0, x, static_cast<int>(all));
+            }
+        }
+    }
+    if (start) {
+        *start = end;
+    }
+}
+
 QImage render(ConstWaveformPointer pWaveform,
         mixxx::OverviewType type,
         const WaveformSignalColors& signalColors,
@@ -39,11 +117,10 @@ QImage render(ConstWaveformPointer pWaveform,
                 signalColors,
                 mono);
     } else {
-        drawWaveformPartRGB(&painter,
+        drawWaveformPartAudioViz(&painter,
                 pWaveform,
                 nullptr,
                 dataSize,
-                signalColors,
                 mono);
     }
 
