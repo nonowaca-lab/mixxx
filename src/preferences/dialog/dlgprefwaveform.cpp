@@ -166,6 +166,10 @@ DlgPrefWaveform::DlgPrefWaveform(
             &QCheckBox::clicked,
             this,
             &DlgPrefWaveform::slotSetWaveformOptionHighDetail);
+    connect(visualizeEqGainCheckBox,
+            &QCheckBox::clicked,
+            this,
+            &DlgPrefWaveform::slotSetVisualizeEq);
     connect(defaultZoomComboBox,
             QOverload<int>::of(&QComboBox::currentIndexChanged),
             this,
@@ -342,6 +346,10 @@ void DlgPrefWaveform::slotUpdate() {
     updateEnableUntilMark();
     updateWaveformGeneralOptionsEnabled();
     updateStemOptionsEnabled();
+
+    bool visualizeEqGain = m_pConfig->getValue(
+            ConfigKey("[Waveform]", "visualize_eq_gain"), true);
+    visualizeEqGainCheckBox->setChecked(visualizeEqGain);
 
     frameRateSpinBox->setValue(factory->getFrameRate());
     frameRateSlider->setValue(factory->getFrameRate());
@@ -741,6 +749,10 @@ void DlgPrefWaveform::slotSetOverviewScaling() {
     WaveformWidgetFactory::instance()->setOverviewNormalized(
             overview_scale_normalize->isChecked());
     updateWaveformGainEnabled();
+}
+
+void DlgPrefWaveform::slotSetVisualizeEq(bool checked) {
+    WaveformWidgetFactory::instance()->setVisualizeEqGain(checked);
 }
 
 void DlgPrefWaveform::slotSetOverviewMinuteMarkers(bool draw) {

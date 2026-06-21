@@ -415,6 +415,10 @@ bool WaveformWidgetFactory::setConfig(UserSettingsPointer config) {
     bool zoomSync = m_config->getValue(kZoomSyncKey, m_zoomSync);
     setZoomSync(zoomSync);
 
+    bool visualizeEqGain = m_config->getValue(
+            ConfigKey(kWaveformGroup, QStringLiteral("visualize_eq_gain")), m_visualizeEqGain);
+    setVisualizeEqGain(visualizeEqGain);
+
     int beatGridAlpha =
             m_config->getValue(ConfigKey(kWaveformGroup, QStringLiteral("beatGridAlpha")),
                     m_beatGridAlpha);
@@ -792,6 +796,13 @@ void WaveformWidgetFactory::setZoomSync(bool sync) {
     for (const auto& holder : std::as_const(m_waveformWidgetHolders)) {
         holder.m_waveformViewer->setZoom(refZoom);
     }
+}
+
+void WaveformWidgetFactory::setVisualizeEqGain(bool value) {
+    m_visualizeEqGain = value;
+    m_config->setValue(ConfigKey("[Waveform]", "visualize_eq_gain"), value);
+
+    emit visualizeEqGainChanged(value);
 }
 
 void WaveformWidgetFactory::setDisplayBeatGridAlpha(int alpha) {
