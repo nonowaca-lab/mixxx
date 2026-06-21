@@ -1190,9 +1190,10 @@ void CueControl::hotcueCueLoop(HotcueControl* pControl, double value) {
         if (m_pCurrentSavedLoopControl != pControl) {
             setCurrentSavedLoopControlAndActivate(pControl);
         } else {
-            bool loopActive = pControl->getStatus() == HotcueControl::Status::Active;
+            // #10688: always jump to loop start on re-trigger
             Cue::StartAndEndPositions pos = pCue->getStartAndEndPosition();
-            setLoop(pos.startPosition, pos.endPosition, !loopActive);
+            setLoop(pos.startPosition, pos.endPosition, true);
+            seekAbs(pos.startPosition);
         }
     } break;
     case mixxx::CueType::HotCue: {
@@ -1233,10 +1234,10 @@ void CueControl::hotcueActivate(HotcueControl* pControl, double value, HotcueSet
                     if (m_pCurrentSavedLoopControl != pControl) {
                         setCurrentSavedLoopControlAndActivate(pControl);
                     } else {
-                        bool loopActive = pControl->getStatus() ==
-                                HotcueControl::Status::Active;
+                        // #10688: always jump to loop start on re-trigger
                         Cue::StartAndEndPositions pos = pCue->getStartAndEndPosition();
-                        setLoop(pos.startPosition, pos.endPosition, !loopActive);
+                        setLoop(pos.startPosition, pos.endPosition, true);
+                        seekAbs(pos.startPosition);
                     }
                     break;
                 case mixxx::CueType::Jump:
