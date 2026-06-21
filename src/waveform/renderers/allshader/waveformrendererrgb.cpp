@@ -102,7 +102,15 @@ bool WaveformRendererRGB::preprocessInner() {
     const float heightFactor[2] = {-heightFactorAbs, heightFactorAbs};
     const bool splitLeftRight = m_options & ::WaveformRendererSignalBase::Option::SplitStereoSignal;
 
-    // audio-viz port: skin band-color variables unused; hue derived from band ratios
+    const float low_r = static_cast<float>(m_rgbLowColor_r);
+    const float mid_r = static_cast<float>(m_rgbMidColor_r);
+    const float high_r = static_cast<float>(m_rgbHighColor_r);
+    const float low_g = static_cast<float>(m_rgbLowColor_g);
+    const float mid_g = static_cast<float>(m_rgbMidColor_g);
+    const float high_g = static_cast<float>(m_rgbHighColor_g);
+    const float low_b = static_cast<float>(m_rgbLowColor_b);
+    const float mid_b = static_cast<float>(m_rgbMidColor_b);
+    const float high_b = static_cast<float>(m_rgbHighColor_b);
 
     // Effective visual frame for x
     double xVisualFrame = qRound(firstVisualFrame / visualIncrementPerPixel) *
@@ -186,33 +194,23 @@ bool WaveformRendererRGB::preprocessInner() {
                 eqGain = (maxLow + maxMid + maxHigh) / allUnscaled;
             }
 
-            // audio-viz: frequency-weighted HSV color mapping (ported from crates.io/audio-viz)
-            // Hue: bass=0 (red) -> mid=120 (green) -> treble=240 (blue), continuous blend
-            const float avEps = 1.0f;
-            const float avSum = maxLow + maxMid + maxHigh + avEps;
-            const float avHue = (maxMid * (1.0f / 3.0f) + maxHigh * (2.0f / 3.0f)) / avSum;
-            const float avMaxBand = math_max3(maxLow, maxMid, maxHigh);
-            // Saturation: spectral dominance (0=grey noise, 1=pure single-band tone)
-            const float avSat = math_clamp(1.5f * (avMaxBand / avSum) - 0.5f, 0.0f, 1.0f);
-            // Value: peak amplitude scaled from uint8 to [0,1]
-            const float avVal = math_clamp(avMaxBand / 255.0f, 0.0f, 1.0f);
-            // Inline HSV -> RGB (H in [0,1])
-            float red, green, blue;
-            {
-                const float hh = avHue * 6.0f;
-                const int hi = static_cast<int>(hh) % 6;
-                const float ff = hh - static_cast<float>(static_cast<int>(hh));
-                const float p = avVal * (1.0f - avSat);
-                const float q = avVal * (1.0f - avSat * ff);
-                const float t = avVal * (1.0f - avSat * (1.0f - ff));
-                switch (hi) {
-                case 0: red = avVal; green = t;     blue = p;     break;
-                case 1: red = q;     green = avVal; blue = p;     break;
-                case 2: red = p;     green = avVal; blue = t;     break;
-                case 3: red = p;     green = q;     blue = avVal; break;
-                case 4: red = t;     green = p;     blue = avVal; break;
-                default: red = avVal; green = p;    blue = q;     break;
-                }
+            // Use the gained maxLow, maxMid and maxHigh values to calculate the color components
+            float red = maxLow * low_r + maxMid * mid_r + maxHigh * high_r;
+            float green = maxLow * low_g + maxMid * mid_g + maxHigh * high_g;
+            float blue = maxLow * low_b + maxMid * mid_b + maxHigh * high_b;
+
+            // Normalize the color components using the maximum of the three
+            const float maxComponent = math_max3(red, green, blue);
+            if (maxComponent == 0.f) {
+                // Avoid division by 0
+                red = 0.f;
+                green = 0.f;
+                blue = 0.f;
+            } else {
+                const float normFactor = 1.f / maxComponent;
+                red *= normFactor;
+                green *= normFactor;
+                blue *= normFactor;
             }
 
             // Lines are thin rectangles
