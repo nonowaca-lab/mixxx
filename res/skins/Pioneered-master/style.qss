@@ -1,0 +1,951 @@
+/* Pioneer Colours:
+
+Play button: #6ee128
+Cue button: #eb870f
+Slip button: #d73535
+Tabs on top: #c3d541
+Headers: #32323c
+Title bg: #112f5c
+Blue: #2d85cd
+White: #e5e6ea
+
+*/
+
+/* DEBUG
+* {
+  border: 1px solid rgba(255,255,255,0.1);
+}
+/* END */
+
+#Mixxx {
+  background-color: black;
+}
+
+* {
+  font-family: 'Open Sans', sans-serif;
+}
+
+QMenuBar, QMenuBar::item, QMenu, QMenu::item {
+  background-color: black;
+  color: gray;
+}
+
+QMenuBar::item:pressed, QMenu::item:selected, QMenu::item:pressed {
+    background-color: rgba(255,255,255,0.2);
+}
+
+/************************************************************************/
+/*     Buttons                                                          */
+/************************************************************************/
+
+WPushButton {
+  color: #e5e6ea;
+  background-color: transparent;
+  border: 1px solid #32323c;
+  border-radius: 2px;
+  outline: none;
+}
+
+WPushButton:hover {
+  border: 1px solid #5F5F5F;
+}
+
+WPushButton[value="1"] {
+  color: #e5e6ea;
+  border: 1px solid #5F5F5F;
+  background-color: #32323c;
+}
+
+WPushButton[value="1"]:hover {
+  border: 1px solid #4B4B4B;
+  background-color: #30303a;
+}
+
+/************************************************************************/
+/*     Deck                                                             */
+/************************************************************************/
+
+#Deck {
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+#Deck[highlight="1"] {
+  border: 1px solid #e5e6ea;
+}
+
+#DeckBPMWrapper {
+  border: 2px solid #e5e6ea;
+  border-radius: 5px;
+  margin-bottom: 4px;
+  padding-right: 2px;
+  qproperty-layoutAlignment: 'AlignRight | AlignVCenter';
+}
+
+#DeckBPM {
+  font-size: 20px;
+}
+
+#DeckBPMTitleWrapper {
+  padding: 0 2px;
+  qproperty-layoutAlignment: 'AlignRight | AlignVCenter';
+}
+
+#DeckBPMTitle {
+  font-size: 8px;
+  font-weight: bold;
+}
+
+#TrackBPMRangeContainer {
+  padding: 5px;
+  qproperty-layoutAlignment: 'AlignHCenter | AlignTop';
+}
+
+#DeckBPMRangePercent {
+  background-color: #222222;
+  padding: 0px;
+}
+
+#BPMRangePlusMinus, #RateDisplay {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#DeckHeader {
+  background-color: #112f5c;
+  padding: 2px;
+}
+
+#DeckOverview {
+  margin: 50% 0;
+}
+
+#DeckTitle, #DeckTitleNote {
+  font-size: 20px;
+}
+
+#DeckTitleNote {
+  margin: 0 2px;
+}
+
+#DeckChannelTitle, #DeckTrackTimeTitle, #DeckTempoTitle {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#DeckPlayingLeft, #DeckPlayingRight {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#DeckTrackTimeWrapper {
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#DeckTrackTime {
+  font-size: 36px;
+}
+
+#DeckTrackTime[highlight="1"] {
+  color: transparent;
+}
+
+#DeckTrackTimeMini {
+  font-size: 20px;
+}
+
+#DeckTrackTimeMini[highlight="1"] {
+  color: transparent;
+}
+
+#DeckTrackNumberContainer {
+  margin: 0 4px;
+  qproperty-layoutAlignment: 'AlignHCenter | AlignTop';
+}
+
+#TrackNumberWrapper, #DeckChannelTitleWrapper {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+
+#TrackNumberTitle {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+#TrackNumber {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/************************************************************************/
+/*     BeatFX                                                           */
+/************************************************************************/
+
+#BeatFX_Container {
+  border: 2px solid #32323c;
+  margin-left: 4px;
+  qproperty-layoutAlignment: 'AlignCenter | AlignTop';
+}
+
+#BeatFX_Header {
+  background-color: #32323c;
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+
+#BeatFX_Title {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#BeatFX_Unit[highlight="0"] {
+  padding: 1px;
+  border: 1px solid #32323c;
+}
+
+#BeatFX_Unit[highlight="1"] {
+  padding: 1px;
+  border: 1px solid #2d85cd;
+}
+
+/************************************************************************/
+/*     Effects                                                          */
+/************************************************************************/
+
+WEffectSelector {
+  background-color: transparent;
+  color: #2d85cd;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 4px;
+  text-transform: uppercase;
+}
+
+#EffectMeter {
+  padding: 0px 1px 0px 1px;
+}
+
+#EffectToggle {
+  color: gray;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#EffectToggle[value="1"] {
+  color: #2d85cd;
+}
+
+/************************************************************************/
+/*     Library                                                          */
+/************************************************************************/
+
+#LibraryWrapper QScrollBar {
+  background-color: gray;
+}
+
+#LibraryWrapper QScrollBar::handle:horizontal {
+  border: 0;
+}
+
+#LibraryWrapper QScrollBar:horizontal {
+  height: 0;
+  width: 0;
+}
+
+#LibraryWrapper QScrollBar:vertical {
+  border: 0;
+  width: 4px;
+}
+
+#LibraryWrapper QScrollBar::add-page,
+#LibraryWrapper QScrollBar::sub-page {
+  background-color: black;
+}
+
+#LibraryWrapper QScrollBar::add-line,
+#LibraryWrapper QScrollBar::sub-line {
+  height: 0;
+  width: 0;
+}
+
+#LibraryWrapper WTrackTableViewHeader::section {
+  background-color: #32323c;
+  color: #e5e6ea;
+  font-weight: bold;
+  margin: 2px;
+  text-transform: uppercase;
+}
+
+#LibraryWrapper QTableView,
+#LibraryWrapper WLibraryTextBrowser {
+  background-color: black;
+  alternate-background-color: #32323c;
+  selection-background-color: #e5e6ea;
+  color: white;
+  selection-color: black;
+}
+
+#LibraryWrapper WLibrarySidebar {
+  background-color: #32323c;
+  selection-background-color: #e5e6ea;
+  border-left: 4px solid gray;
+  color: #e5e6ea;
+  font-weight: bold;
+  selection-color: black;
+  text-transform: uppercase;
+}
+
+#LibraryWrapper QPushButton,
+#LibraryWrapper QSpinBox,
+#LibraryWrapper QComboBox,
+#LibraryWrapper QComboBox QAbstractScrollArea {
+  background-color: #32323c;
+  color: #e5e6ea;
+}
+
+WLabel {
+  color: #e5e6ea;
+}
+
+/* Library Search */
+#SearchBox {
+  background-color: #112f5c;
+  border-radius: 0;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 4px;
+  text-transform: uppercase;
+}
+
+/* Sidebar (hide/show) */
+#SidebarContainer {
+  background-color: #112f5c;
+}
+#SidebarButton {
+  background-color: rgba(0,0,0,0.2);
+  border: 2px solid lightgray;
+  border-radius: 4px;
+  color: lightgray;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 4px;
+}
+
+/* Checkbox in library "Played" column */
+#LibraryWrapper WTrackTableView::indicator:unchecked {
+  image: url(skin:icons/library_checkbox.svg);
+}
+#LibraryWrapper WTrackTableView::indicator:hover {
+  background-color: #2d85cd;
+}
+#LibraryWrapper WTrackTableView::indicator:checked {
+  image: url(skin:icons/library_checkbox_checked.svg);
+}
+
+/************************************************************************/
+/*     Waveforms                                                        */
+/************************************************************************/
+
+#WaveformInfo {
+  margin-right: 10px;
+}
+
+#WaveformInfo_Header {
+  background-color: #32323c;
+  border-top-right-radius: 10px 25px;
+  padding-right: 2px;
+}
+
+#WaveformInfo_Header[highlight="1"] {
+  border: 2px solid #e5e6ea;
+}
+
+#WaveformInfo_Title,
+#WaveformInfo_Bars {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #e5e6ea;
+}
+#WaveformInfo_Key {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #e5e6ea;
+}
+
+#WaveformInfo_Data_Container,
+#WaveformInfo_Key_Container,
+#WaveformInfo_Bars_Container,
+#WaveformInfo_Loopsize_Container {
+  qproperty-layoutAlignment: 'AlignLeft | AlignTop';
+}
+
+#WaveformInfo_Key_Icon {
+  background-color: #e5e6ea;
+  border-radius: 2px;
+  font-size: 14px;
+  margin: 4px;
+  padding: -6px -6px -3px -2px;
+}
+
+#WaveformInfo_Loop_Icon {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 2px;
+}
+
+#WaveformInfo_BeatloopSizeSpinBox {
+  margin: 3px;
+  padding: -4px -4px 0px -8px;
+}
+
+WBeatSpinBox {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #000000;
+}
+
+WBeatSpinBox::down-arrow,
+WBeatSpinBox::up-arrow,
+WBeatSpinBox::down-button,
+WBeatSpinBox::up-button {
+  width: 0px;
+  height: 0px;
+  color: #000000;
+  background-color: #000000;
+}
+
+#WaveformInfo_KeylockButton {
+  image: url(skin:icons/keylock.svg) no-repeat center center;
+}
+
+#WaveformInfo_QuantizeButton {
+  image: url(skin:icons/quantize.svg) no-repeat center center;
+}
+
+/************************************************************************/
+/*     Tabs                                                             */
+/************************************************************************/
+
+#TabControls WPushButton {
+  background-color: black;
+  font-weight: bold;
+  margin: 4px 4px;
+  max-width: 150px;
+  text-transform: uppercase;
+}
+
+#TabControls WPushButton[value="0"] {
+  border: 2px solid gray;
+  color: gray;
+}
+
+#TabControls WPushButton[value="1"] {
+  border: 2px solid #c3d541;
+  color: #c3d541;
+}
+
+/************************************************************************/
+/*     Samplers                                                         */
+/************************************************************************/
+
+#Sampler {
+  background-color: #32323c;
+  border: 2px solid #d73535;
+  border-radius: 2px;
+  color: white;
+  font-size: 24px;
+  margin: 4px;
+  padding: 2px;
+}
+
+#Sampler[value="1"] {
+  background-color: #d73535;
+}
+
+#Sampler_Info {
+  color: white;
+  font-size: 10px;
+  margin: 4px;
+}
+
+#SamplersDeck1, #SamplersDeck2 {
+  margin: 0 4px;
+}
+
+/************************************************************************/
+/*     Beatgrid Panel                                                   */
+/************************************************************************/
+
+#BeatgridPanel {
+  background-color: black;
+}
+
+#BeatgridPanelHeader {
+  background-color: #32323c;
+  padding: 4px;
+}
+
+#BeatgridPanelTitle {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#BeatgridDecks {
+  margin: 4px;
+}
+
+#BeatgridDeck1, #BeatgridDeck2 {
+  border: 1px solid #32323c;
+  border-radius: 2px;
+  margin: 4px;
+  padding: 2px;
+}
+
+#BeatgridDeck1[highlight="1"], #BeatgridDeck2[highlight="1"] {
+  border: 1px solid #e5e6ea;
+}
+
+#BeatgridDeckHeader1, #BeatgridDeckHeader2 {
+  background-color: #32323c;
+  padding: 4px;
+}
+
+#BeatgridDeckHeader1[highlight="1"], #BeatgridDeckHeader2[highlight="1"] {
+  border-bottom: 2px solid #6ee128;
+}
+
+#BeatgridDeckLabel1, #BeatgridDeckLabel2 {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#BeatgridBPMRow1, #BeatgridBPMRow2 {
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+  padding: 4px;
+}
+
+#BeatgridBPMLabel {
+  font-size: 12px;
+  font-weight: bold;
+  color: gray;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+#BeatgridBPMValue1, #BeatgridBPMValue2 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#BeatgridTapButton1, #BeatgridTapButton2 {
+  background-color: #2d85cd;
+  border: none;
+  border-radius: 2px;
+  color: #e5e6ea;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 4px;
+  text-transform: uppercase;
+}
+
+#BeatgridTapButton1:hover, #BeatgridTapButton2:hover {
+  background-color: #3a96de;
+}
+
+#BeatgridSectionLabel {
+  color: gray;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 6px 4px 2px 4px;
+}
+
+#BeatgridSetBeat1, #BeatgridSetBeat2 {
+  color: #c3d541;
+  border: 1px solid #c3d541;
+  font-weight: bold;
+  margin: 4px;
+  text-transform: uppercase;
+}
+
+#BeatgridEarlier1, #BeatgridLater1,
+#BeatgridEarlier2, #BeatgridLater2 {
+  font-weight: bold;
+  margin: 4px;
+}
+
+#BeatgridSeparator {
+  background-color: #32323c;
+  margin: 4px 0;
+}
+
+/************************************************************************/
+/*     Effects Panel                                                    */
+/************************************************************************/
+
+#EffectsPanel {
+  background-color: black;
+}
+
+#EffectsPanelHeader {
+  background-color: #32323c;
+  padding: 4px;
+}
+
+#EffectsPanelTitle {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#EffectsPanelContent {
+  margin: 4px;
+}
+
+#EffectsPanelQuickFX {
+  border: 2px solid #32323c;
+  border-radius: 2px;
+  margin-left: 4px;
+}
+
+#EffectsPanelQuickFX1, #EffectsPanelQuickFX2 {
+  border-bottom: 1px solid #32323c;
+  padding: 4px;
+}
+
+#QuickFXTitle1, #QuickFXTitle2 {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: gray;
+  margin-bottom: 2px;
+}
+
+/************************************************************************/
+/*  Beatgrid overlay                                                     */
+/************************************************************************/
+
+#BeatgridOverlay {
+  background-color: rgba(0, 0, 0, 210);
+  border-left: 2px solid #32323c;
+}
+
+#BeatgridOverlayDeck1, #BeatgridOverlayDeck2 {
+  padding: 2px 4px;
+}
+
+#BeatgridOverlayHeader1, #BeatgridOverlayHeader2 {
+  background-color: #32323c;
+  padding: 2px 4px;
+}
+
+#BeatgridOverlayHeader1[highlight="1"],
+#BeatgridOverlayHeader2[highlight="1"] {
+  border-bottom: 2px solid #6ee128;
+}
+
+#BeatgridOverlayTitle {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #e5e6ea;
+}
+
+#BeatgridOverlayBPMLabel {
+  font-size: 10px;
+  font-weight: bold;
+  color: gray;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+#BeatgridOverlayBPMValue1, #BeatgridOverlayBPMValue2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e5e6ea;
+}
+
+#BeatgridOverlayTap1, #BeatgridOverlayTap2 {
+  background-color: #2d85cd;
+  border: none;
+  border-radius: 2px;
+  color: #e5e6ea;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 2px 0;
+}
+
+#BeatgridOverlayTap1:hover, #BeatgridOverlayTap2:hover {
+  background-color: #3a96de;
+}
+
+#BeatgridOverlaySetBeat1, #BeatgridOverlaySetBeat2 {
+  color: #c3d541;
+  border: 1px solid #c3d541;
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin: 2px 0;
+}
+
+#BeatgridOverlayEarlier1, #BeatgridOverlayLater1,
+#BeatgridOverlayEarlier2, #BeatgridOverlayLater2 {
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px 1px;
+}
+
+#BeatgridOverlayDivider {
+  background-color: #32323c;
+}
+
+/************************************************************************/
+/*  Grid toggle button in topbar (active = highlighted)                 */
+/************************************************************************/
+
+#TabButtonGrid {
+  background-color: black;
+  font-weight: bold;
+  margin: 4px 4px;
+  max-width: 150px;
+  text-transform: uppercase;
+}
+
+#TabButtonGrid[value="1"] {
+  color: #c3d541;
+  border-bottom: 2px solid #c3d541;
+}
+
+/************************************************************************/
+/*  Quick FX grid                                                        */
+/************************************************************************/
+
+#QuickFXSection {
+  border-bottom: 2px solid #32323c;
+  padding-bottom: 4px;
+}
+
+#QuickFXHeaders {
+  background-color: #32323c;
+}
+
+#QuickFXSectionTitle {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 2px 4px;
+}
+
+#QuickFXDeck1 {
+  border-right: 1px solid #32323c;
+}
+
+#QuickFXRow {
+  margin: 1px;
+}
+
+#QuickFXCell {
+  background-color: #1a1a22;
+  border: 1px solid #32323c;
+  border-radius: 2px;
+  color: #e5e6ea;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px;
+  text-transform: uppercase;
+}
+
+#QuickFXCell[value="1"] {
+  background-color: #2d85cd;
+  border-color: #3a96de;
+  color: white;
+}
+
+#QuickFXCell:hover {
+  border-color: #6ee128;
+}
+
+/************************************************************************/
+/*  FX Units section                                                     */
+/************************************************************************/
+
+#FXSectionDivider {
+  background-color: #32323c;
+}
+
+#FXUnit1 {
+  border-right: 3px solid #32323c;
+  padding-right: 2px;
+}
+
+#FXUnit2 {
+  padding-left: 2px;
+}
+
+#FXUnitHeader1, #FXUnitHeader2 {
+  background-color: #32323c;
+  padding: 2px;
+}
+
+#FXUnitTitle {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 4px;
+}
+
+#FXUnitEnabled {
+  background-color: #1a1a22;
+  border: 1px solid #555;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#FXUnitEnabled[value="1"] {
+  background-color: #6ee128;
+  color: black;
+  border-color: #6ee128;
+}
+
+#FXUnitDivider {
+  background-color: #32323c;
+}
+
+#FXMixMeter {
+  margin: 2px 2px 0 2px;
+}
+
+#FXSlot {
+  border-bottom: 1px solid #32323c;
+  margin: 2px 0;
+  padding-bottom: 2px;
+}
+
+#FXSlotHeader {
+  padding: 1px 2px;
+}
+
+#FXSlotEnabled {
+  background-color: #1a1a22;
+  border: 1px solid #555;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#FXSlotEnabled[value="1"] {
+  background-color: #2d85cd;
+  color: white;
+  border-color: #3a96de;
+}
+
+#FXSlotSelector {
+  font-size: 11px;
+}
+
+#FXSlotMetaRow, #FXSlotParamsRow {
+  padding: 0 2px;
+  qproperty-layoutAlignment: 'AlignVCenter';
+}
+
+#FXSlotMeta {
+  margin: 4px 2px;
+}
+
+#FXSlotParam {
+  margin: 4px 1px;
+}
+
+#FXParamLabel {
+  font-size: 9px;
+  color: gray;
+  text-transform: lowercase;
+  margin-right: 2px;
+}
+
+/************************************************************************/
+/*  Beatgrid extra controls                                              */
+/************************************************************************/
+
+#BeatgridOverlayBPMMinus1, #BeatgridOverlayBPMPlus1,
+#BeatgridOverlayBPMMinus2, #BeatgridOverlayBPMPlus2 {
+  font-size: 11px;
+  font-weight: bold;
+  margin: 1px;
+}
+
+#BeatgridOverlayQuantize1, #BeatgridOverlayQuantize2 {
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px 0;
+  text-transform: uppercase;
+}
+
+#BeatgridOverlayQuantize1[value="1"],
+#BeatgridOverlayQuantize2[value="1"] {
+  background-color: #6ee128;
+  color: black;
+  border: 1px solid #6ee128;
+}
+
+#BeatgridOverlaySectionLabel {
+  color: gray;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 3px 4px 1px 4px;
+}
+
+/************************************************************************/
+/*  FX knobs                                                             */
+/************************************************************************/
+
+#FXUnitKnobCell {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+
+#FXUnitKnobLabel {
+  font-size: 9px;
+  color: gray;
+  text-transform: lowercase;
+  qproperty-alignment: 'AlignHCenter';
+}
+
+#FXMixKnob, #FXSuperKnob {
+  margin: 1px;
+}
+
+#FXEffectMetaKnob {
+  margin: 2px;
+}
+
+#FXSlotKnobRow {
+  padding: 2px 0;
+  background-color: #0d0d12;
+}
+
+#FXKnobCell {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+  margin: 0 2px;
+}
+
+#FXKnobLabel {
+  font-size: 9px;
+  color: #888;
+  text-transform: lowercase;
+  qproperty-alignment: 'AlignHCenter';
+}
+
+#FXParamKnob {
+  margin: 1px auto;
+}

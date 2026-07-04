@@ -1,0 +1,293 @@
+<Template>
+  <WidgetGroup>
+    <ObjectName>BeatgridOverlay</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>182max,0me</Size>
+    <Children>
+
+      <!-- ══════════════════════════════════ -->
+      <!--  DECK 1 — top half                -->
+      <!-- ══════════════════════════════════ -->
+      <WidgetGroup>
+        <ObjectName>BeatgridOverlayDeck1</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>0me,50me</Size>
+        <Children>
+
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayHeader1</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,22max</Size>
+            <Children>
+              <Label>
+                <ObjectName>BeatgridOverlayTitle</ObjectName>
+                <Text>Grid  Ch.1</Text>
+              </Label>
+            </Children>
+            <Connection>
+              <ConfigKey>[Channel1],play</ConfigKey>
+              <BindProperty>highlight</BindProperty>
+            </Connection>
+          </WidgetGroup>
+
+          <!-- BPM display -->
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayBPMRow1</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,26max</Size>
+            <Children>
+              <Label>
+                <ObjectName>BeatgridOverlayBPMLabel</ObjectName>
+                <Text>BPM</Text>
+              </Label>
+              <NumberBpm>
+                <ObjectName>BeatgridOverlayBPMValue1</ObjectName>
+                <TooltipId>visual_bpm</TooltipId>
+                <Channel>1</Channel>
+                <Connection>
+                  <ConfigKey>[Channel1],visual_bpm</ConfigKey>
+                </Connection>
+              </NumberBpm>
+            </Children>
+          </WidgetGroup>
+
+          <!-- Tap tempo -->
+          <PushButton>
+            <ObjectName>BeatgridOverlayTap1</ObjectName>
+            <Size>0me,22max</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>Tap Tempo</Text></State>
+            <Connection>
+              <ConfigKey>[Channel1],bpm_tap</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <!-- BPM coarse adjust: slower / faster -->
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayBPMAdjust1</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,22max</Size>
+            <Children>
+              <PushButton>
+                <ObjectName>BeatgridOverlayBPMMinus1</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>BPM -</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel1],beats_adjust_slower</ConfigKey>
+                </Connection>
+              </PushButton>
+              <PushButton>
+                <ObjectName>BeatgridOverlayBPMPlus1</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>BPM +</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel1],beats_adjust_faster</ConfigKey>
+                </Connection>
+              </PushButton>
+            </Children>
+          </WidgetGroup>
+
+          <!-- Quantize toggle -->
+          <PushButton>
+            <ObjectName>BeatgridOverlayQuantize1</ObjectName>
+            <Size>0me,22max</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>Quantize Off</Text></State>
+            <State><Number>1</Number><Text>Quantize On</Text></State>
+            <Connection>
+              <ConfigKey>[Channel1],quantize</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <!-- Separator -->
+          <Label>
+            <ObjectName>BeatgridOverlaySectionLabel</ObjectName>
+            <Text>Grid Offset</Text>
+          </Label>
+
+          <!-- Set beat at playhead -->
+          <PushButton>
+            <ObjectName>BeatgridOverlaySetBeat1</ObjectName>
+            <Size>0me,22max</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>Set Beat Here</Text></State>
+            <Connection>
+              <ConfigKey>[Channel1],beats_translate_curpos</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <!-- Grid shift earlier / later -->
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayShift1</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,22max</Size>
+            <Children>
+              <PushButton>
+                <ObjectName>BeatgridOverlayEarlier1</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>&lt;&lt; Earlier</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel1],beats_translate_earlier</ConfigKey>
+                </Connection>
+              </PushButton>
+              <PushButton>
+                <ObjectName>BeatgridOverlayLater1</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>Later &gt;&gt;</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel1],beats_translate_later</ConfigKey>
+                </Connection>
+              </PushButton>
+            </Children>
+          </WidgetGroup>
+
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup>
+        <ObjectName>BeatgridOverlayDivider</ObjectName>
+        <Size>0me,2max</Size>
+      </WidgetGroup>
+
+      <!-- ══════════════════════════════════ -->
+      <!--  DECK 2 — bottom half             -->
+      <!-- ══════════════════════════════════ -->
+      <WidgetGroup>
+        <ObjectName>BeatgridOverlayDeck2</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>0me,50me</Size>
+        <Children>
+
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayHeader2</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,22max</Size>
+            <Children>
+              <Label>
+                <ObjectName>BeatgridOverlayTitle</ObjectName>
+                <Text>Grid  Ch.2</Text>
+              </Label>
+            </Children>
+            <Connection>
+              <ConfigKey>[Channel2],play</ConfigKey>
+              <BindProperty>highlight</BindProperty>
+            </Connection>
+          </WidgetGroup>
+
+          <!-- BPM display -->
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayBPMRow2</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,26max</Size>
+            <Children>
+              <Label>
+                <ObjectName>BeatgridOverlayBPMLabel</ObjectName>
+                <Text>BPM</Text>
+              </Label>
+              <NumberBpm>
+                <ObjectName>BeatgridOverlayBPMValue2</ObjectName>
+                <TooltipId>visual_bpm</TooltipId>
+                <Channel>2</Channel>
+                <Connection>
+                  <ConfigKey>[Channel2],visual_bpm</ConfigKey>
+                </Connection>
+              </NumberBpm>
+            </Children>
+          </WidgetGroup>
+
+          <!-- Tap tempo -->
+          <PushButton>
+            <ObjectName>BeatgridOverlayTap2</ObjectName>
+            <Size>0me,22max</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>Tap Tempo</Text></State>
+            <Connection>
+              <ConfigKey>[Channel2],bpm_tap</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <!-- BPM coarse adjust -->
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayBPMAdjust2</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,22max</Size>
+            <Children>
+              <PushButton>
+                <ObjectName>BeatgridOverlayBPMMinus2</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>BPM -</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel2],beats_adjust_slower</ConfigKey>
+                </Connection>
+              </PushButton>
+              <PushButton>
+                <ObjectName>BeatgridOverlayBPMPlus2</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>BPM +</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel2],beats_adjust_faster</ConfigKey>
+                </Connection>
+              </PushButton>
+            </Children>
+          </WidgetGroup>
+
+          <!-- Quantize toggle -->
+          <PushButton>
+            <ObjectName>BeatgridOverlayQuantize2</ObjectName>
+            <Size>0me,22max</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>Quantize Off</Text></State>
+            <State><Number>1</Number><Text>Quantize On</Text></State>
+            <Connection>
+              <ConfigKey>[Channel2],quantize</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <!-- Separator -->
+          <Label>
+            <ObjectName>BeatgridOverlaySectionLabel</ObjectName>
+            <Text>Grid Offset</Text>
+          </Label>
+
+          <!-- Set beat at playhead -->
+          <PushButton>
+            <ObjectName>BeatgridOverlaySetBeat2</ObjectName>
+            <Size>0me,22max</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>Set Beat Here</Text></State>
+            <Connection>
+              <ConfigKey>[Channel2],beats_translate_curpos</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <!-- Grid shift earlier / later -->
+          <WidgetGroup>
+            <ObjectName>BeatgridOverlayShift2</ObjectName>
+            <Layout>horizontal</Layout>
+            <Size>0me,22max</Size>
+            <Children>
+              <PushButton>
+                <ObjectName>BeatgridOverlayEarlier2</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>&lt;&lt; Earlier</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel2],beats_translate_earlier</ConfigKey>
+                </Connection>
+              </PushButton>
+              <PushButton>
+                <ObjectName>BeatgridOverlayLater2</ObjectName>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>Later &gt;&gt;</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel2],beats_translate_later</ConfigKey>
+                </Connection>
+              </PushButton>
+            </Children>
+          </WidgetGroup>
+
+        </Children>
+      </WidgetGroup>
+
+    </Children>
+  </WidgetGroup>
+</Template>

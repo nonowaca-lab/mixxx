@@ -1,0 +1,50 @@
+<Template>
+  <WidgetGroup>
+    <ObjectName>Topbar</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>0me,50f</Size>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>TabControls</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+
+          <Template src="skin:tab.xml">
+            <SetVariable name="tab_name">Overview</SetVariable>
+            <SetVariable name="config_key">overview</SetVariable>
+          </Template>
+
+          <Template src="skin:tab.xml">
+            <SetVariable name="tab_name">Browse</SetVariable>
+            <SetVariable name="config_key">library</SetVariable>
+          </Template>
+
+          <Template src="skin:tab.xml">
+            <SetVariable name="tab_name">Sampler</SetVariable>
+            <SetVariable name="config_key">samplers</SetVariable>
+          </Template>
+
+          <!-- Grid: persist toggle — shows beatgrid overlay on the waveforms,
+               does NOT switch tabs. Active state persists across sessions. -->
+          <PushButton>
+            <ObjectName>TabButtonGrid</ObjectName>
+            <Size>12me,12me</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>Grid</Text></State>
+            <State><Number>1</Number><Text>Grid</Text></State>
+            <Connection>
+              <ConfigKey persist="true">[Skin],show_beatgrid</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <Template src="skin:tab.xml">
+            <SetVariable name="tab_name">FX</SetVariable>
+            <SetVariable name="config_key">effects</SetVariable>
+          </Template>
+
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

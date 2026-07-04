@@ -15,7 +15,6 @@
 //      * Beat Loop Mode
 //      * Beat Jump Mode
 //      * Sampler Mode
-//      * Keyshift mode
 //
 //  Custom (Mixxx specific mappings):
 //      * BeatFX: Assigned Effect Unit 1
@@ -28,7 +27,6 @@
 //
 //      * 32 beat jump forward & back (Shift + </> CUE/LOOP CALL arrows)
 //      * Toggle quantize (Shift + channel cue)
-//      * Stems selection using PADs (using controller's Keyboard mode)
 //
 //  Not implemented (after discussion and trial attempts):
 //      * Loop Section:
@@ -41,6 +39,7 @@
 //        * Keyboard mode
 //        * Pad FX1
 //        * Pad FX2
+//        * Keyshift mode
 //
 //  Not implemented yet (but might be in the future):
 //      * Smart CFX
@@ -170,11 +169,6 @@ PioneerDDJFLX4.lights = {
 // Store timer IDs
 PioneerDDJFLX4.timers = {};
 
-// Keep alive timer
-PioneerDDJFLX4.sendKeepAlive = function() {
-    midi.sendSysexMsg([0xF0, 0x00, 0x40, 0x05, 0x00, 0x00, 0x04, 0x05, 0x00, 0x50, 0x02, 0xf7], 12); // This was reverse engineered with Wireshark
-};
-
 // Jog wheel constants
 PioneerDDJFLX4.vinylMode = true;
 PioneerDDJFLX4.alpha = 1.0/8;
@@ -205,27 +199,6 @@ PioneerDDJFLX4.beatjumpSizeForPad = {
     0x27: 8   // PAD 8
 };
 
-// Stems (KEYBOARD) pads mode status for deck 1 and 2, without or with SHIFT pressed
-PioneerDDJFLX4.stemsPadsModesStatus = {
-    "[Channel1]": [0x97, 0x98],
-    "[Channel2]": [0x99, 0x9a],
-};
-
-// Stems (KEYBOARD) pad 1 control (pad control = [this value] + [pad  number] - 1)
-PioneerDDJFLX4.stemMutePadsFirstControl = 0x40;
-
-// Stems (KEYBOARD) pad 5 control (pad control = [this value] + [pad  number] - 1)
-PioneerDDJFLX4.stemFxPadsFirstControl = 0x44;
-
-// Pitch shift (KEY SHIFT) pads mode status for deck 1 and 2, without or with SHIFT pressed
-PioneerDDJFLX4.pitchPadsModesStatus = {
-    "[Channel1]": [0x97, 0x98],
-    "[Channel2]": [0x99, 0x9a],
-};
-
-// Pitch shift (KEY SHIFT) pad 1 control (pad control = [this value] + [pad  number] - 1)
-PioneerDDJFLX4.pitchPadsFirstControl = 0x70;
-
 PioneerDDJFLX4.quickJumpSize = 32;
 
 // Used for tempo slider
@@ -253,8 +226,8 @@ PioneerDDJFLX4.toggleLight = function(midiIn, active) {
 PioneerDDJFLX4.init = function() {
     engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
 
-    engine.makeConnection("[Channel1]", "vu_meter", PioneerDDJFLX4.vuMeterUpdate);
-    engine.makeConnection("[Channel2]", "vu_meter", PioneerDDJFLX4.vuMeterUpdate);
+    engine.makeConnection("[Channel1]", "VuMeter", PioneerDDJFLX4.vuMeterUpdate);
+    engine.makeConnection("[Channel2]", "VuMeter", PioneerDDJFLX4.vuMeterUpdate);
 
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.deck1.vuMeter, false);
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.deck2.vuMeter, false);
@@ -266,11 +239,7 @@ PioneerDDJFLX4.init = function() {
     engine.softTakeover("[EffectRack1_EffectUnit1_Effect3]", "meta", true);
     engine.softTakeover("[EffectRack1_EffectUnit1]", "mix", true);
 
-    const samplerCount = 16;
-    if (engine.getValue("[App]", "num_samplers") < samplerCount) {
-        engine.setValue("[App]", "num_samplers", samplerCount);
-    }
-    for (let i = 1; i <= samplerCount; ++i) {
+    for (var i = 1; i <= 16; ++i) {
         engine.makeConnection("[Sampler" + i + "]", "play", PioneerDDJFLX4.samplerPlayOutputCallbackFunction);
     }
 
@@ -292,42 +261,8 @@ PioneerDDJFLX4.init = function() {
     }
     engine.makeConnection("[EffectRack1_EffectUnit1]", "focused_effect", PioneerDDJFLX4.toggleFxLight);
 
-    // Register callbacks for each deck, when a file is loaded and the number of stems is available
-    engine.makeConnection("[Channel1]", "stem_count", PioneerDDJFLX4.stemCountChanged);
-    engine.makeConnection("[Channel2]", "stem_count", PioneerDDJFLX4.stemCountChanged);
-
-    // Register callbacks for each stems of each decks, to change pad lights when muted/unmuted/FX
-    for (let stem=1; stem<=4; stem++) {
-        for (let deck=1; deck<=2; deck++) {
-            engine.makeConnection(`[Channel${deck}_Stem${stem}]`, "mute", PioneerDDJFLX4.stemMuteChanged);
-            engine.makeConnection(`[QuickEffectRack1_[Channel${deck}_Stem${stem}]]`, "enabled", PioneerDDJFLX4.stemFxChanged);
-        }
-    }
-
-    // Register callbacks for each deck, when a file is loaded to reset pitch shift
-    engine.makeConnection("[Channel1]", "track_loaded", PioneerDDJFLX4.pitchAdjusted);
-    engine.makeConnection("[Channel2]", "track_loaded", PioneerDDJFLX4.pitchAdjusted);
-
-    // Register callbacks for each deck, when the pitch shift is modified
-    engine.makeConnection("[Channel1]", "pitch_adjust", PioneerDDJFLX4.pitchAdjusted);
-    engine.makeConnection("[Channel2]", "pitch_adjust", PioneerDDJFLX4.pitchAdjusted);
-
-    PioneerDDJFLX4.keepAliveTimer = engine.beginTimer(200, PioneerDDJFLX4.sendKeepAlive);
-
     // query the controller for current control positions on startup
-    PioneerDDJFLX4.sendKeepAlive(); // the query seems to double as a keep alive message
-};
-
-//
-// Waveform zoom
-//
-
-PioneerDDJFLX4.waveformZoom = function(midichan, control, value, status, group) {
-    if (value === 0x7f) {
-        script.triggerControl(group, "waveform_zoom_up", 100);
-    } else {
-        script.triggerControl(group, "waveform_zoom_down", 100);
-    }
+    midi.sendSysexMsg([0xF0, 0x00, 0x40, 0x05, 0x00, 0x00, 0x02, 0x06, 0x00, 0x03, 0x01, 0xf7], 12);
 };
 
 //
@@ -335,7 +270,7 @@ PioneerDDJFLX4.waveformZoom = function(midichan, control, value, status, group) 
 //
 
 PioneerDDJFLX4.vuMeterUpdate = function(value, group) {
-    const newVal = value * 127;
+    var newVal = value * 127;
 
     switch (group) {
     case "[Channel1]":
@@ -353,14 +288,14 @@ PioneerDDJFLX4.vuMeterUpdate = function(value, group) {
 //
 
 PioneerDDJFLX4.toggleFxLight = function(_value, _group, _control) {
-    const enabled = engine.getValue(PioneerDDJFLX4.focusedFxGroup(), "enabled");
+    var enabled = engine.getValue(PioneerDDJFLX4.focusedFxGroup(), "enabled");
 
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.beatFx, enabled);
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.shiftBeatFx, enabled);
 };
 
 PioneerDDJFLX4.focusedFxGroup = function() {
-    const focusedFx = engine.getValue("[EffectRack1_EffectUnit1]", "focused_effect");
+    var focusedFx = engine.getValue("[EffectRack1_EffectUnit1]", "focused_effect");
     return "[EffectRack1_EffectUnit1_Effect" + focusedFx + "]";
 };
 
@@ -375,13 +310,13 @@ PioneerDDJFLX4.beatFxLevelDepthRotate = function(_channel, _control, value) {
 };
 
 PioneerDDJFLX4.changeFocusedEffectBy = function(numberOfSteps) {
-    let focusedEffect = engine.getValue("[EffectRack1_EffectUnit1]", "focused_effect");
+    var focusedEffect = engine.getValue("[EffectRack1_EffectUnit1]", "focused_effect");
 
     // Convert to zero-based index
     focusedEffect -= 1;
 
     // Standard Euclidean modulo by use of two plain modulos
-    const numberOfEffectsPerEffectUnit = 3;
+    var numberOfEffectsPerEffectUnit = 3;
     focusedEffect = (((focusedEffect + numberOfSteps) % numberOfEffectsPerEffectUnit) + numberOfEffectsPerEffectUnit) % numberOfEffectsPerEffectUnit;
 
     // Convert back to one-based index
@@ -417,7 +352,7 @@ PioneerDDJFLX4.beatFxRightPressed = function(_channel, _control, value) {
 PioneerDDJFLX4.beatFxOnOffPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
 
-    const toggleEnabled = !engine.getValue(PioneerDDJFLX4.focusedFxGroup(), "enabled");
+    var toggleEnabled = !engine.getValue(PioneerDDJFLX4.focusedFxGroup(), "enabled");
     engine.setValue(PioneerDDJFLX4.focusedFxGroup(), "enabled", toggleEnabled);
 };
 
@@ -427,7 +362,7 @@ PioneerDDJFLX4.beatFxOnOffShiftPressed = function(_channel, _control, value) {
     engine.setParameter("[EffectRack1_EffectUnit1]", "mix", 0);
     engine.softTakeoverIgnoreNextValue("[EffectRack1_EffectUnit1]", "mix");
 
-    for (let i = 1; i <= 3; i++) {
+    for (var i = 1; i <= 3; i++) {
         engine.setValue("[EffectRack1_EffectUnit1_Effect" + i + "]", "enabled", 0);
     }
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.beatFx, false);
@@ -435,7 +370,7 @@ PioneerDDJFLX4.beatFxOnOffShiftPressed = function(_channel, _control, value) {
 };
 
 PioneerDDJFLX4.beatFxChannel1 = function(_channel, control, value, _status, group) {
-    let enableChannel = 0;
+    var enableChannel = 0;
 
     if (value === 0x7f) { enableChannel = 1; }
 
@@ -443,7 +378,7 @@ PioneerDDJFLX4.beatFxChannel1 = function(_channel, control, value, _status, grou
 };
 
 PioneerDDJFLX4.beatFxChannel2 = function(_channel, control, value, _status, group) {
-    let enableChannel = 0;
+    var enableChannel = 0;
 
     if (value === 0x7f) { enableChannel = 1; }
 
@@ -484,11 +419,11 @@ PioneerDDJFLX4.setLoopButtonLights = function(status, value) {
 };
 
 PioneerDDJFLX4.startLoopLightsBlink = function(channel, control, status, group) {
-    let blink = 0x7F;
+    var blink = 0x7F;
 
     PioneerDDJFLX4.stopLoopLightsBlink(group, control, status);
 
-    PioneerDDJFLX4.timers[group][control] = engine.beginTimer(500, () => {
+    PioneerDDJFLX4.timers[group][control] = engine.beginTimer(500, function() {
         blink = 0x7F - blink;
 
         // When adjusting the loop out position, turn the loop in light off
@@ -523,7 +458,7 @@ PioneerDDJFLX4.stopLoopLightsBlink = function(group, control, status) {
 };
 
 PioneerDDJFLX4.loopToggle = function(value, group, control) {
-    const status = group === "[Channel1]" ? 0x90 : 0x91,
+    var status = group === "[Channel1]" ? 0x90 : 0x91,
         channel = group === "[Channel1]" ? 0 : 1;
 
     PioneerDDJFLX4.setReloopLight(status, value ? 0x7F : 0x00);
@@ -577,10 +512,10 @@ PioneerDDJFLX4.syncLongPressed = function(channel, control, value, status, group
 PioneerDDJFLX4.cycleTempoRange = function(_channel, _control, value, _status, group) {
     if (value === 0) { return; } // ignore release
 
-    const currRange = engine.getValue(group, "rateRange");
-    let idx = 0;
+    var currRange = engine.getValue(group, "rateRange");
+    var idx = 0;
 
-    for (let i = 0; i < this.tempoRanges.length; i++) {
+    for (var i = 0; i < this.tempoRanges.length; i++) {
         if (currRange === this.tempoRanges[i]) {
             // idx get the index of the value in tempoRanges following the currently configured one
             // or cycle back to 0 if the current is the last value of the list.
@@ -596,12 +531,12 @@ PioneerDDJFLX4.cycleTempoRange = function(_channel, _control, value, _status, gr
 //
 
 PioneerDDJFLX4.jogTurn = function(channel, _control, value, _status, group) {
-    const deckNum = channel + 1;
+    var deckNum = channel + 1;
     // wheel center at 64; <64 rew >64 fwd
-    let newVal = value - 64;
+    var newVal = value - 64;
 
     // loop_in / out adjust
-    const loopEnabled = engine.getValue(group, "loop_enabled");
+    var loopEnabled = engine.getValue(group, "loop_enabled");
     if (loopEnabled > 0) {
         if (PioneerDDJFLX4.loopAdjustIn[channel]) {
             newVal = newVal * PioneerDDJFLX4.loopAdjustMultiply + engine.getValue(group, "loop_start_position");
@@ -624,12 +559,12 @@ PioneerDDJFLX4.jogTurn = function(channel, _control, value, _status, group) {
 
 
 PioneerDDJFLX4.jogSearch = function(_channel, _control, value, _status, group) {
-    const newVal = (value - 64) * PioneerDDJFLX4.fastSeekScale;
+    var newVal = (value - 64) * PioneerDDJFLX4.fastSeekScale;
     engine.setValue(group, "jog", newVal);
 };
 
 PioneerDDJFLX4.jogTouch = function(channel, _control, value) {
-    const deckNum = channel + 1;
+    var deckNum = channel + 1;
 
     // skip while adjusting the loop points
     if (PioneerDDJFLX4.loopAdjustIn[channel] || PioneerDDJFLX4.loopAdjustOut[channel]) {
@@ -665,7 +600,7 @@ PioneerDDJFLX4.tempoSliderMSB = function(channel, control, value, status, group)
 };
 
 PioneerDDJFLX4.tempoSliderLSB = function(channel, control, value, status, group) {
-    const fullValue = (PioneerDDJFLX4.highResMSB[group].tempoSlider << 7) + value;
+    var fullValue = (PioneerDDJFLX4.highResMSB[group].tempoSlider << 7) + value;
 
     engine.setValue(
         group,
@@ -716,9 +651,9 @@ PioneerDDJFLX4.decreaseBeatjumpSizes = function(_channel, control, value, _statu
 
 PioneerDDJFLX4.samplerPlayOutputCallbackFunction = function(value, group, _control) {
     if (value === 1) {
-        const curPad = group.match(script.samplerRegEx)[1];
-        let deckIndex = 0;
-        let padIndex = 0;
+        var curPad = group.match(script.samplerRegEx)[1];
+        var deckIndex = 0;
+        var padIndex = 0;
 
         if (curPad >=1 && curPad <= 4) {
             deckIndex = 0;
@@ -742,7 +677,7 @@ PioneerDDJFLX4.samplerPlayOutputCallbackFunction = function(value, group, _contr
 };
 
 PioneerDDJFLX4.padModeKeyPressed = function(_channel, _control, value, _status, _group) {
-    const deck = (_status === 0x90 ? PioneerDDJFLX4.lights.deck1 : PioneerDDJFLX4.lights.deck2);
+    var deck = (_status === 0x90 ? PioneerDDJFLX4.lights.deck1 : PioneerDDJFLX4.lights.deck2);
 
     if (_control === 0x1B) {
         PioneerDDJFLX4.toggleLight(deck.hotcueMode, true);
@@ -780,10 +715,10 @@ PioneerDDJFLX4.samplerPadShiftPressed = function(_channel, _control, value, _sta
 };
 
 PioneerDDJFLX4.startSamplerBlink = function(channel, control, group) {
-    let val = 0x7f;
+    var val = 0x7f;
 
     PioneerDDJFLX4.stopSamplerBlink(channel, control);
-    PioneerDDJFLX4.timers[channel][control] = engine.beginTimer(250, () => {
+    PioneerDDJFLX4.timers[channel][control] = engine.beginTimer(250, function() {
         val = 0x7f - val;
 
         // blink the appropriate pad
@@ -791,7 +726,7 @@ PioneerDDJFLX4.startSamplerBlink = function(channel, control, group) {
         // also blink the pad while SHIFT is pressed
         midi.sendShortMsg((channel+1), control, val);
 
-        const isPlaying = engine.getValue(group, "play") === 1;
+        var isPlaying = engine.getValue(group, "play") === 1;
 
         if (!isPlaying) {
             // kill timer
@@ -833,278 +768,6 @@ PioneerDDJFLX4.quickJumpBack = function(_channel, _control, value, _status, grou
 };
 
 //
-// Stems mode
-//
-
-PioneerDDJFLX4.stemMutePadPressed = function(_channel, control, value, _status, group) {
-    if (value !== 0x7f) {
-        return;
-    }
-
-    const stemCount = Math.min(engine.getValue(group, "stem_count"), 4);
-
-    if (control - PioneerDDJFLX4.stemMutePadsFirstControl + 1 > stemCount) {
-        return;
-    }
-
-    const stemGroup = `[${group.substring(1, group.length-1)}_Stem${control - PioneerDDJFLX4.stemMutePadsFirstControl + 1}]`;
-
-    if (engine.getValue(stemGroup, "mute")) {
-        engine.setValue(stemGroup, "mute", 0);
-    } else {
-        engine.setValue(stemGroup, "mute", 1);
-    }
-};
-
-PioneerDDJFLX4.stemMutePadShiftPressed = function(_channel, control, value, _status, group) {
-    if (value !== 0x7f) {
-        return;
-    }
-
-    const stemCount = Math.min(engine.getValue(group, "stem_count"), 4);
-
-    if (control - PioneerDDJFLX4.stemMutePadsFirstControl + 1 > stemCount) {
-        return;
-    }
-
-    for (let stemIdx=1; stemIdx<=stemCount; stemIdx++) {
-        const stemGroup = `[${group.substring(1, group.length-1)}_Stem${stemIdx}]`;
-
-        if (stemIdx + PioneerDDJFLX4.stemMutePadsFirstControl - 1 === control) {
-            engine.setValue(stemGroup, "mute", 0);
-        } else {
-            engine.setValue(stemGroup, "mute", 1);
-        }
-    }
-};
-
-PioneerDDJFLX4.stemFxPadPressed = function(_channel, control, value, _status, group) {
-    if (value !== 0x7f) {
-        return;
-    }
-
-    if (control - PioneerDDJFLX4.stemFxPadsFirstControl + 1 > 4) {
-        return;
-    }
-
-    const stemGroup = `[QuickEffectRack1_[${group.substring(1, group.length-1)}_Stem${control - PioneerDDJFLX4.stemFxPadsFirstControl + 1}]]`;
-
-    if (engine.getValue(stemGroup, "enabled")) {
-        engine.setValue(stemGroup, "enabled", 0);
-    } else {
-        engine.setValue(stemGroup, "enabled", 1);
-    }
-};
-
-PioneerDDJFLX4.stemFxPadShiftPressed = function(_channel, control, value, _status, group) {
-    if (value !== 0x7f) {
-        return;
-    }
-
-    if (control - PioneerDDJFLX4.stemFxPadsFirstControl + 1 > 4) {
-        return;
-    }
-
-    const stemGroup = `[QuickEffectRack1_[${group.substring(1, group.length-1)}_Stem${control - PioneerDDJFLX4.stemFxPadsFirstControl + 1}]]`;
-
-    engine.setValue(stemGroup, "next_chain_preset", 1);
-};
-
-PioneerDDJFLX4.stemCountChanged = function(_value, group, _control) {
-
-    for (let stem=1; stem<=4; stem++) {
-        // Stem mute pads
-        PioneerDDJFLX4.stemMuteChanged(
-            engine.getValue(`[${group.substring(1, group.length-1)}_Stem${stem}]`, "mute"),
-            `[${group.substring(1, group.length-1)}_Stem${stem}]`,
-            _control,
-        );
-
-        // Stem FX pads
-        PioneerDDJFLX4.stemFxChanged(
-            engine.getValue(`[QuickEffectRack1_[${group.substring(1, group.length-1)}_Stem${stem}]]`, "enabled"),
-            `[QuickEffectRack1_[${group.substring(1, group.length-1)}_Stem${stem}]]`,
-            _control,
-        );
-    }
-};
-
-PioneerDDJFLX4.stemMuteChanged = function(value, group, _control) {
-    const channelStem = group.match(/\[Channel(\d+)_Stem(\d+)\]/);
-    const deck = Number(channelStem[1]);
-    const stem = Number(channelStem[2]);
-    const channel = `[Channel${deck}]`;
-
-    if (stem > 4) {
-        return;
-    }
-
-    const stemCount = engine.getValue(channel, "stem_count");
-
-    let code = 0x00;
-    if (stem <= stemCount && value <= 0.5) {
-        code = 0x7f;
-    }
-
-    for (let i=0; i<PioneerDDJFLX4.stemsPadsModesStatus[channel].length; i++) {
-        midi.sendShortMsg(
-            PioneerDDJFLX4.stemsPadsModesStatus[channel][i],
-            PioneerDDJFLX4.stemMutePadsFirstControl + stem -1,
-            code,
-        );
-    }
-};
-
-PioneerDDJFLX4.stemFxChanged = function(value, group, _control) {
-    const channelStem = group.match(/\[QuickEffectRack1_\[Channel(\d+)_Stem(\d+)\]\]/);
-    const deck = Number(channelStem[1]);
-    const stem = Number(channelStem[2]);
-    const channel = `[Channel${deck}]`;
-
-    if (stem > 4) {
-        return;
-    }
-
-    for (let i=0; i<PioneerDDJFLX4.stemsPadsModesStatus[channel].length; i++) {
-        midi.sendShortMsg(
-            PioneerDDJFLX4.stemsPadsModesStatus[channel][i],
-            PioneerDDJFLX4.stemFxPadsFirstControl + stem -1,
-            value <= 0.5 ? 0x00 : 0x7f,
-        );
-    }
-};
-
-//
-// Pitch Shift mode
-//
-
-PioneerDDJFLX4.pitchAdjusted = function(_value, group, _control) {
-    const pitchAdjust = Math.round(engine.getValue(group, "pitch_adjust"));
-    let lights = 0b00000000;
-
-    if (pitchAdjust === 0) {
-        lights = 0b10000001;
-    } else if (pitchAdjust === 1) {
-        lights = 0b01000000;
-    } else if (pitchAdjust === 2) {
-        lights = 0b00100000;
-    } else if (pitchAdjust === 3) {
-        lights = 0b00010000;
-    } else if (pitchAdjust === 4) {
-        lights = 0b10010000;
-    } else if (pitchAdjust === 5) {
-        lights = 0b01010000;
-    } else if (pitchAdjust === 6) {
-        lights = 0b00110000;
-    } else if (pitchAdjust === 7) {
-        lights = 0b10110000;
-    } else if (pitchAdjust === 8) {
-        lights = 0b01110000;
-    } else if (pitchAdjust > 8) {
-        lights = 0b11110000;
-    } else if (pitchAdjust === -1) {
-        lights = 0b00000010;
-    } else if (pitchAdjust === -2) {
-        lights = 0b00000100;
-    } else if (pitchAdjust === -3) {
-        lights = 0b00001000;
-    } else if (pitchAdjust === -4) {
-        lights = 0b00001001;
-    } else if (pitchAdjust === -5) {
-        lights = 0b00001010;
-    } else if (pitchAdjust === -6) {
-        lights = 0b00001100;
-    } else if (pitchAdjust === -7) {
-        lights = 0b00001101;
-    } else if (pitchAdjust === -8) {
-        lights = 0b00001110;
-    } else if (pitchAdjust < -8) {
-        lights = 0b00001111;
-    } else {
-        lights = 0b11111111;
-    }
-
-    for (let i=0; i<8; i++) {
-        let code = 0x00;
-        const pad = 0b10000000 >>> i;
-
-        if (lights & pad) {
-            code = 0x7f;
-        } else {
-            code = 0x00;
-        }
-
-        PioneerDDJFLX4.pitchPadsModesStatus[group].forEach(
-            (padMode) => midi.sendShortMsg(
-                padMode,
-                PioneerDDJFLX4.pitchPadsFirstControl + i,
-                code,
-            )
-        );
-    }
-};
-
-PioneerDDJFLX4.pitchPadPressed = function(_channel, control, value, _status, group) {
-    if (value !== 0x7f) {
-        return;
-    }
-
-    const pad = control - this.pitchPadsFirstControl;
-    let pitch = 0;
-
-    if (pad === 0) {
-        pitch = 0;
-    } else if (pad === 1) {
-        pitch = 1;
-    } else if (pad === 2) {
-        pitch = 2;
-    } else if (pad === 3) {
-        pitch = 3;
-    } else if (pad === 4) {
-        pitch = -3;
-    } else if (pad === 5) {
-        pitch = -2;
-    } else if (pad === 6) {
-        pitch = -1;
-    } else if (pad === 7) {
-        pitch = 0;
-    }
-
-    engine.setValue(group, "pitch_adjust", pitch);
-};
-
-PioneerDDJFLX4.pitchPadShiftPressed = function(_channel, control, value, _status, group) {
-    if (value !== 0x7f) {
-        return;
-    }
-
-    const pad = control - this.pitchPadsFirstControl;
-
-    let currentPitch = engine.getValue(group, "pitch_adjust");
-
-    if (pad === 0) {
-        currentPitch += 1;
-    } else if (pad === 1) {
-        currentPitch += 2;
-    } else if (pad === 2) {
-        currentPitch += 3;
-    } else if (pad === 3) {
-        currentPitch += 4;
-    } else if (pad === 4) {
-        currentPitch += -4;
-    } else if (pad === 5) {
-        currentPitch += -3;
-    } else if (pad === 6) {
-        currentPitch += -2;
-    } else if (pad === 7) {
-        currentPitch += -1;
-    }
-
-    engine.setValue(group, "pitch_adjust", currentPitch);
-};
-
-
-//
 // Shutdown
 //
 
@@ -1140,7 +803,4 @@ PioneerDDJFLX4.shutdown = function() {
     // stop any flashing lights
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.beatFx, false);
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.shiftBeatFx, false);
-
-    // stop the keepalive timer
-    engine.stopTimer(PioneerDDJFLX4.keepAliveTimer);
 };

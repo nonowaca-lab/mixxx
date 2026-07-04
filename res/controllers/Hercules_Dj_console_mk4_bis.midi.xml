@@ -1,0 +1,513 @@
+<?xml version='1.0' encoding='utf-8'?>
+<MixxxControllerPreset mixxxVersion="2.5" schemaVersion="1">
+    <info>
+        <name>Hercules DJ Console MK4 bis</name>
+        <author>Dj kork / modified</author>
+        <description>Extended mapping for Hercules DJ Console MK4 with modes: Filter, BeatJump, Effect, FastBrowse. Requires Hercules_Dj_console_mk4_bis-scripts.js</description>
+    </info>
+    <controller id="Hercules">
+        <scriptfiles>
+            <file filename="Hercules_Dj_console_mk4_bis-scripts.js" functionprefix="HerculesMk4"/>
+        </scriptfiles>
+        <controls>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_in</key>
+                <status>0x90</status>
+                <midino>0x01</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_out</key>
+                <status>0x90</status>
+                <midino>0x02</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_halve</key>
+                <status>0x90</status>
+                <midino>0x03</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_double</key>
+                <status>0x90</status>
+                <midino>0x04</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>script-binding</key>
+                <description>K5 Deck1 - hotcue/beatjump</description>
+                <status>0x90</status>
+                <midino>0x05</midino>
+                <options><script-binding/></options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>script-binding</key>
+                <description>K6 Deck1 - hotcue/beatjump</description>
+                <status>0x90</status>
+                <midino>0x06</midino>
+                <options><script-binding/></options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>script-binding</key>
+                <description>K7 Deck1 - hotcue</description>
+                <status>0x90</status>
+                <midino>0x07</midino>
+                <options><script-binding/></options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>script-binding</key>
+                <description>K8 Deck1 - hotcue</description>
+                <status>0x90</status>
+                <midino>0x08</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>HerculesMk4.fxPrevDeck1</key>
+                <description>Bb-1: Prev effect FX Unit1 / beat param dec</description>
+                <status>0x90</status>
+                <midino>0x0A</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>HerculesMk4.fxNextDeck1</key>
+                <description>B-1: Next effect FX Unit1 / beat param inc</description>
+                <status>0x90</status>
+                <midino>0x0B</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.c0Deck1</key>
+                <description>C0 Deck1 - reloop or beatjump64 back</description>
+                <status>0x90</status>
+                <midino>0x0C</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.csharp0Deck1</key>
+                <description>C#0 Deck1 - memory cue or beatjump64 fwd</description>
+                <status>0x90</status>
+                <midino>0x0D</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.cueButtonDeck1</key>
+                <description>Cue Deck1 - filter mode goes to start</description>
+                <status>0x90</status>
+                <midino>0x0E</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>play</key>
+                <status>0x90</status>
+                <midino>0x0F</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>pfl</key>
+                <status>0x90</status>
+                <midino>0x10</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.loadTrack</key>
+                <status>0x90</status>
+                <midino>0x11</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.syncDeck1</key>
+                <description>F#0 Deck1 sync / master in filter mode</description>
+                <status>0x90</status>
+                <midino>0x12</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.modeEffectDeck1Toggle</key>
+                <description>G0 - Mode Effect Deck1 toggle</description>
+                <status>0x90</status>
+                <midino>0x13</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.modeBeatjumpDeck1</key>
+                <description>G#0 - Mode BeatJump Deck1 LED state</description>
+                <status>0x90</status>
+                <midino>0x14</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_in</key>
+                <status>0x90</status>
+                <midino>0x15</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_out</key>
+                <status>0x90</status>
+                <midino>0x16</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_halve</key>
+                <status>0x90</status>
+                <midino>0x17</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_double</key>
+                <status>0x90</status>
+                <midino>0x18</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>script-binding</key>
+                <description>K5 Deck2 - hotcue/beatjump</description>
+                <status>0x90</status>
+                <midino>0x19</midino>
+                <options><script-binding/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>script-binding</key>
+                <description>K6 Deck2 - hotcue/beatjump</description>
+                <status>0x90</status>
+                <midino>0x1A</midino>
+                <options><script-binding/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>script-binding</key>
+                <description>K7 Deck2 - hotcue</description>
+                <status>0x90</status>
+                <midino>0x1B</midino>
+                <options><script-binding/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>script-binding</key>
+                <description>K8 Deck2 - hotcue</description>
+                <status>0x90</status>
+                <midino>0x1C</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.modeBeatjumpDeck2</key>
+                <description>E2 - Mode BeatJump Deck2 LED state</description>
+                <status>0x90</status>
+                <midino>0x28</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.modeBeatjumpDeck2Trigger</key>
+                <description>F1 - Mode BeatJump Deck2 toggle trigger</description>
+                <status>0x90</status>
+                <midino>0x1D</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>HerculesMk4.fxPrevDeck2</key>
+                <description>F#1: Prev effect FX Unit2 / beat param dec</description>
+                <status>0x90</status>
+                <midino>0x1E</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>HerculesMk4.fxNextDeck2</key>
+                <description>G1: Next effect FX Unit2 / beat param inc</description>
+                <status>0x90</status>
+                <midino>0x1F</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.gsharp1Deck2</key>
+                <description>G#1 Deck2 - reloop or beatjump64 back</description>
+                <status>0x90</status>
+                <midino>0x20</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.a1Deck2</key>
+                <description>A1 Deck2 - memory cue or beatjump64 fwd</description>
+                <status>0x90</status>
+                <midino>0x21</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.cueButtonDeck2</key>
+                <description>Cue Deck2 - filter mode goes to start</description>
+                <status>0x90</status>
+                <midino>0x22</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>play</key>
+                <status>0x90</status>
+                <midino>0x23</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>pfl</key>
+                <status>0x90</status>
+                <midino>0x24</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.loadTrack</key>
+                <status>0x90</status>
+                <midino>0x25</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.syncDeck2</key>
+                <description>D2 Deck2 sync / master in filter mode</description>
+                <status>0x90</status>
+                <midino>0x26</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.modeEffectDeck2Toggle</key>
+                <description>Eb2 - Mode Effect Deck2 toggle</description>
+                <status>0x90</status>
+                <midino>0x27</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Library]</group>
+                <key>MoveUp</key>
+                <description>F2 - Move up in library (pairs with MoveDown)</description>
+                <status>0x90</status>
+                <midino>0x29</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Library]</group>
+                <key>MoveDown</key>
+                <status>0x90</status>
+                <midino>0x2A</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Library]</group>
+                <key>HerculesMk4.modeFastBrowse</key>
+                <description>G2 - Mode Fast Browse (hold)</description>
+                <status>0x90</status>
+                <midino>0x2B</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Master]</group>
+                <key>HerculesMk4.gsharp2FilterReset</key>
+                <description>G#2 - Hold: scroll 50 resets Deck1 filter, scroll 51 resets Deck2 filter</description>
+                <status>0x90</status>
+                <midino>0x2C</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Master]</group>
+                <key>HerculesMk4.modeFilter</key>
+                <description>A2 - Mode Filter (hold)</description>
+                <status>0x90</status>
+                <midino>0x2D</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Microphone]</group>
+                <key>talkover</key>
+                <status>0x90</status>
+                <midino>0x2E</midino>
+                <options><switch/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.modeBeatjumpDeck1Trigger</key>
+                <description>A-1 - Mode BeatJump Deck1 toggle trigger</description>
+                <status>0x90</status>
+                <midino>0x09</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>volume</key>
+                <status>0xB0</status>
+                <midino>0x34</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter3</key>
+                <status>0xB0</status>
+                <midino>0x35</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter2</key>
+                <status>0xB0</status>
+                <midino>0x36</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter1</key>
+                <status>0xB0</status>
+                <midino>0x37</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Master]</group>
+                <key>crossfader</key>
+                <status>0xB0</status>
+                <midino>0x38</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>volume</key>
+                <status>0xB0</status>
+                <midino>0x39</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter3</key>
+                <status>0xB0</status>
+                <midino>0x3A</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter2</key>
+                <status>0xB0</status>
+                <midino>0x3B</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter1</key>
+                <status>0xB0</status>
+                <midino>0x3C</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Master]</group>
+                <key>headMix</key>
+                <status>0xB0</status>
+                <midino>0x3D</midino>
+                <options><normal/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.encoder48</key>
+                <description>CC48 - Jog deck1 / browse / filter</description>
+                <status>0xB0</status>
+                <midino>0x30</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.encoder49</key>
+                <description>49 - Jog deck2 / browse / filter</description>
+                <status>0xB0</status>
+                <midino>0x31</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>HerculesMk4.encoder50</key>
+                <description>50 - Rate/FX depth deck1</description>
+                <status>0xB0</status>
+                <midino>0x32</midino>
+                <options><script-binding/></options>
+            </control>
+
+            <control>
+                <group>[Channel2]</group>
+                <key>HerculesMk4.encoder51</key>
+                <description>51 - Rate/FX depth deck2</description>
+                <status>0xB0</status>
+                <midino>0x33</midino>
+                <options><script-binding/></options>
+            </control>
+
+        </controls>
+        <outputs/>
+    </controller>
+</MixxxControllerPreset>
