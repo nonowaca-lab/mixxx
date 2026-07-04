@@ -24,6 +24,7 @@ WKey::WKey(const QString& group, UserSettingsPointer pConfig, QWidget* pParent)
     setValue();
     m_keyNotation.connectValueChanged(this, &WKey::keyNotationChanged);
     m_engineKeyDistance.connectValueChanged(this, &WKey::setCents);
+    m_engineKey.connectValueChanged(this, &WKey::setCents);
 }
 
 void WKey::onConnectedControlChanged(double dParameter, double dValue) {
@@ -119,7 +120,7 @@ void WKey::paintEvent(QPaintEvent* event) {
             contRect.height() - splitHeight,
             colorBottom);
 
-    painter.setPen(option.palette.text().color());
+    painter.setPen(QColor(0xe5, 0xe6, 0xea));
 
     QString elidedText = option.fontMetrics.elidedText(
             text(),
