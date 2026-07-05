@@ -224,6 +224,9 @@ PioneerDDJFLX4.toggleLight = function(midiIn, active) {
 //
 
 PioneerDDJFLX4.init = function() {
+    engine.setValue("[Skin]", "active_fx_unit", 1);
+    engine.setValue("[Skin]", "active_fx_slot", 1);
+    engine.setValue("[EffectRack1_EffectUnit1]", "focused_effect", 1);
     engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
 
     engine.makeConnection("[Channel1]", "VuMeter", PioneerDDJFLX4.vuMeterUpdate);
@@ -329,18 +332,37 @@ PioneerDDJFLX4.changeFocusedEffectBy = function(numberOfSteps) {
     focusedEffect += 1;
 
     engine.setValue("[EffectRack1_EffectUnit1]", "focused_effect", focusedEffect);
+
+    // Skin-facing CO: keep the unified highlight/sidebar-toggle indicator
+    // in sync (FLX4 only ever uses Unit1, so unit stays 1, slot = focusedEffect).
+    engine.setValue("[Skin]", "active_fx_slot", focusedEffect);
+    engine.setValue("[Skin]", "active_fx_unit", 1);
+};
+
+// Rekordbox-style: FX_SELECT cycles the FOCUS between the 3 fixed slots
+// of FX1 (which effects load into those slots is chosen with the mouse
+// in the FX menu, not from the controller).
+// Rekordbox-style: at most one effect is ever enabled at a time. Changing
+// slot always turns everything off; the newly selected slot starts off
+// until ON/OFF is pressed again.
+PioneerDDJFLX4.disableAllFxSlots = function() {
+    for (let i = 1; i <= 3; i++) {
+        engine.setValue("[EffectRack1_EffectUnit1_Effect" + i + "]", "enabled", 0);
+    }
 };
 
 PioneerDDJFLX4.beatFxSelectPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
 
-    engine.setValue(PioneerDDJFLX4.focusedFxGroup(), "next_effect", value);
+    PioneerDDJFLX4.changeFocusedEffectBy(1);
+    PioneerDDJFLX4.disableAllFxSlots();
 };
 
 PioneerDDJFLX4.beatFxSelectShiftPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
 
-    engine.setValue(PioneerDDJFLX4.focusedFxGroup(), "prev_effect", value);
+    PioneerDDJFLX4.changeFocusedEffectBy(-1);
+    PioneerDDJFLX4.disableAllFxSlots();
 };
 
 PioneerDDJFLX4.beatFxLeftPressed = function(_channel, _control, value) {

@@ -13,7 +13,7 @@
             <ObjectName>BeatFX_Title</ObjectName>
             <Text>Beat FX</Text>
           </Label>
-          <!-- Master FX level -->
+          <!-- Master FX level: Unit1 -->
           <VuMeter>
             <ObjectName>EffectMeter</ObjectName>
             <Size>0me,6max</Size>
@@ -27,24 +27,92 @@
             <Connection>
               <ConfigKey>[EffectRack1_EffectUnit1],mix</ConfigKey>
             </Connection>
+            <Connection>
+              <ConfigKey>[Skin],active_fx_unit</ConfigKey>
+              <BindProperty>visible</BindProperty>
+              <Transform><IsEqual>1</IsEqual></Transform>
+            </Connection>
+          </VuMeter>
+          <!-- Master FX level: Unit2 -->
+          <VuMeter>
+            <ObjectName>EffectMeter</ObjectName>
+            <Size>0me,6max</Size>
+            <PathBack scalemode="STRETCH">icons/effect_meter_bg.png</PathBack>
+            <PathVu scalemode="STRETCH">icons/effect_meter_fg.png</PathVu>
+            <Horizontal>true</Horizontal>
+            <PeakHoldSize>0</PeakHoldSize>
+            <PeakHoldTime>0</PeakHoldTime>
+            <PeakFallTime>0</PeakFallTime>
+            <PeakFallStep>0</PeakFallStep>
+            <Connection>
+              <ConfigKey>[EffectRack1_EffectUnit2],mix</ConfigKey>
+            </Connection>
+            <Connection>
+              <ConfigKey>[Skin],active_fx_unit</ConfigKey>
+              <BindProperty>visible</BindProperty>
+              <Transform><IsEqual>2</IsEqual></Transform>
+            </Connection>
           </VuMeter>
         </Children>
       </WidgetGroup>
-      <Template src="skin:effect.xml">
-        <SetVariable name="rack">1</SetVariable>
-        <SetVariable name="unit">1</SetVariable>
-        <SetVariable name="effect">1</SetVariable>
-      </Template>
-      <Template src="skin:effect.xml">
-        <SetVariable name="rack">1</SetVariable>
-        <SetVariable name="unit">1</SetVariable>
-        <SetVariable name="effect">2</SetVariable>
-      </Template>
-      <Template src="skin:effect.xml">
-        <SetVariable name="rack">1</SetVariable>
-        <SetVariable name="unit">1</SetVariable>
-        <SetVariable name="effect">3</SetVariable>
-      </Template>
+
+      <!-- Unit1's 3 effects -->
+      <WidgetGroup>
+        <ObjectName>BeatFX_Unit1Group</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>0me,0me</Size>
+        <Children>
+          <Template src="skin:effect.xml">
+            <SetVariable name="rack">1</SetVariable>
+            <SetVariable name="unit">1</SetVariable>
+            <SetVariable name="effect">1</SetVariable>
+          </Template>
+          <Template src="skin:effect.xml">
+            <SetVariable name="rack">1</SetVariable>
+            <SetVariable name="unit">1</SetVariable>
+            <SetVariable name="effect">2</SetVariable>
+          </Template>
+          <Template src="skin:effect.xml">
+            <SetVariable name="rack">1</SetVariable>
+            <SetVariable name="unit">1</SetVariable>
+            <SetVariable name="effect">3</SetVariable>
+          </Template>
+        </Children>
+        <Connection>
+          <ConfigKey>[Skin],active_fx_unit</ConfigKey>
+          <BindProperty>visible</BindProperty>
+          <Transform><IsEqual>1</IsEqual></Transform>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Unit2's 3 effects -->
+      <WidgetGroup>
+        <ObjectName>BeatFX_Unit2Group</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>0me,0me</Size>
+        <Children>
+          <Template src="skin:effect.xml">
+            <SetVariable name="rack">1</SetVariable>
+            <SetVariable name="unit">2</SetVariable>
+            <SetVariable name="effect">1</SetVariable>
+          </Template>
+          <Template src="skin:effect.xml">
+            <SetVariable name="rack">1</SetVariable>
+            <SetVariable name="unit">2</SetVariable>
+            <SetVariable name="effect">2</SetVariable>
+          </Template>
+          <Template src="skin:effect.xml">
+            <SetVariable name="rack">1</SetVariable>
+            <SetVariable name="unit">2</SetVariable>
+            <SetVariable name="effect">3</SetVariable>
+          </Template>
+        </Children>
+        <Connection>
+          <ConfigKey>[Skin],active_fx_unit</ConfigKey>
+          <BindProperty>visible</BindProperty>
+          <Transform><IsEqual>2</IsEqual></Transform>
+        </Connection>
+      </WidgetGroup>
     </Children>
   </WidgetGroup>
 </Template>

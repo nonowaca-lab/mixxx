@@ -385,6 +385,10 @@ PioneerDDJFLX6.toggleLight = function(midiIn, active) {
 
 PioneerDDJFLX6.init = function() {
     engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
+    engine.setValue("[EffectRack1_EffectUnit1]", "focused_effect", 1);
+    engine.setValue("[EffectRack1_EffectUnit2]", "focused_effect", 1);
+    engine.setValue("[Skin]", "active_fx_slot", 1);
+    engine.setValue("[Skin]", "active_fx_unit", 1);
 
     engine.makeConnection("[Channel1]", "vu_meter", PioneerDDJFLX6.vuMeterUpdate);
     engine.makeConnection("[Channel2]", "vu_meter", PioneerDDJFLX6.vuMeterUpdate);
@@ -407,10 +411,9 @@ PioneerDDJFLX6.init = function() {
     engine.softTakeover("[Channel2]", "rate", true);
 	engine.softTakeover("[Channel3]", "rate", true);
     engine.softTakeover("[Channel4]", "rate", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1_Effect1]", "meta", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1_Effect2]", "meta", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1_Effect3]", "meta", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1]", "mix", true);
+    // NOTE: soft-takeover on meta/mix intentionally removed (see FLX4 fix):
+    // rapid CC ticks from physical knobs get silently blocked by soft-takeover
+    // tracking combined with softTakeoverIgnoreNextValue calls.
 
     const samplerCount = 16;
     if (engine.getValue("[App]", "num_samplers") < samplerCount) {
@@ -444,9 +447,22 @@ PioneerDDJFLX6.init = function() {
     for (i = 1; i <= 3; i++) {
         engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + i +"]", "enabled", PioneerDDJFLX6.toggleFxLight);
         engine.makeConnection("[EffectRack1_EffectUnit2_Effect" + i +"]", "enabled", PioneerDDJFLX6.toggleFxLight);
+        // Rekordbox-style: keep each effect's "meta" superknob pinned at 100%.
+        // The relevant per-effect parameter will be driven separately by the
+        // Beat FX left/right arrows (not implemented yet).
+        engine.setParameter("[EffectRack1_EffectUnit1_Effect" + i + "]", "meta", 1.0);
+        engine.setParameter("[EffectRack1_EffectUnit2_Effect" + i + "]", "meta", 1.0);
+        (function(slotIndex) {
+            engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "loaded_effect",
+                function() {
+                    engine.setParameter("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "meta", 1.0);
+                });
+            engine.makeConnection("[EffectRack1_EffectUnit2_Effect" + slotIndex + "]", "loaded_effect",
+                function() {
+                    engine.setParameter("[EffectRack1_EffectUnit2_Effect" + slotIndex + "]", "meta", 1.0);
+                });
+        })(i);
     }
-    
-    //engine.makeConnection("[EffectRack1_EffectUnit1]", "focused_effect", PioneerDDJFLX6.toggleFxLight);
     
 
     //PioneerDDJFLX6.keepAliveTimer = engine.beginTimer(200, PioneerDDJFLX6.sendKeepAlive,true);
@@ -650,67 +666,83 @@ PioneerDDJFLX6.toggleFxLight = function(value, group, _control) {
     //PioneerDDJFLX6.toggleLight(PioneerDDJFLX6.lights.shiftBeatFx, enabled);
 };
 
+// Which Beat FX unit (1 or 2) is currently active/shown. FLX4 only ever
+// uses unit 1; FLX6 can flip to unit 2 by cycling FX_SELECT past slot 3.
+PioneerDDJFLX6.activeFxUnit = 1;
+
+PioneerDDJFLX6.activeFxGroup = function() {
+    return "[EffectRack1_EffectUnit" + PioneerDDJFLX6.activeFxUnit + "]";
+};
+
 PioneerDDJFLX6.focusedFxGroup = function() {
-    const focusedFx = engine.getValue("[EffectRack1_EffectUnit1]", "focused_effect");
-    return "[EffectRack1_EffectUnit1_Effect" + focusedFx + "]";
+    const focusedFx = engine.getValue(PioneerDDJFLX6.activeFxGroup(), "focused_effect");
+    return "[EffectRack1_EffectUnit" + PioneerDDJFLX6.activeFxUnit + "_Effect" + focusedFx + "]";
 };
 
 PioneerDDJFLX6.beatFxLevelDepthRotate = function(_channel, _control, value) {
-    if (PioneerDDJFLX6.shiftButtonDown[0] || PioneerDDJFLX6.shiftButtonDown[1] || PioneerDDJFLX6.shiftButtonDown[2] || PioneerDDJFLX6.shiftButtonDown[3]) {
-        engine.softTakeoverIgnoreNextValue("[EffectRack1_EffectUnit1]", "mix");
-        engine.setParameter(PioneerDDJFLX6.focusedFxGroup(), "meta", value / 0x7F);
-    } else {
-        engine.softTakeoverIgnoreNextValue(PioneerDDJFLX6.focusedFxGroup(), "meta");
-        engine.setParameter("[EffectRack1_EffectUnit1]", "mix", value / 0x7F);
+    // Rekordbox-style: this knob ONLY controls mix (wet/dry send level) of
+    // whichever FX unit (1 or 2) is currently active.
+    engine.setParameter(PioneerDDJFLX6.activeFxGroup(), "mix", value / 0x7F);
+};
+
+// Cycles across BOTH FX units as one flat 6-slot sequence:
+// Unit1.1 -> Unit1.2 -> Unit1.3 -> Unit2.1 -> Unit2.2 -> Unit2.3 -> loop
+PioneerDDJFLX6.changeFocusedEffectBy = function(numberOfSteps) {
+    const currentUnit = PioneerDDJFLX6.activeFxUnit;
+    const currentSlot = engine.getValue("[EffectRack1_EffectUnit" + currentUnit + "]", "focused_effect");
+
+    let flatIndex = (currentUnit - 1) * 3 + (currentSlot - 1);
+    flatIndex = (((flatIndex + numberOfSteps) % 6) + 6) % 6;
+
+    const newUnit = Math.floor(flatIndex / 3) + 1;
+    const newSlot = (flatIndex % 3) + 1;
+
+    PioneerDDJFLX6.activeFxUnit = newUnit;
+    engine.setValue("[EffectRack1_EffectUnit" + newUnit + "]", "focused_effect", newSlot);
+};
+
+// Rekordbox-style: FX_SELECT cycles the FOCUS across the 6 fixed slots
+// (FX1.1-3 then FX2.1-3). Which effect loads into each slot is chosen
+// with the mouse in the FX menu, not from the controller.
+// The FLX6 hardware manages its own FX_SELECT cycling internally and
+// reports directly which slot is now chosen, rather than us incrementing.
+// Channel (status) tells us the unit (0x94=Unit1, 0x95=Unit2), and the
+// note number tells us the slot (0x70=slot1, 0x71=slot2, 0x72=slot3).
+// Rekordbox-style: at most one effect is ever enabled at a time (across
+// BOTH units). Changing slot always turns everything off; the newly
+// selected slot starts off until ON/OFF is pressed again.
+PioneerDDJFLX6.disableAllFxSlots = function() {
+    for (let i = 1; i <= 3; i++) {
+        engine.setValue("[EffectRack1_EffectUnit1_Effect" + i + "]", "enabled", 0);
+        engine.setValue("[EffectRack1_EffectUnit2_Effect" + i + "]", "enabled", 0);
     }
 };
 
-PioneerDDJFLX6.changeFocusedEffectBy = function(numberOfSteps) {
-    let focusedEffect = engine.getValue("[EffectRack1_EffectUnit1]", "focused_effect");
-
-    // Convert to zero-based index
-    focusedEffect -= 1;
-
-    // Standard Euclidean modulo by use of two plain modulos
-    const numberOfEffectsPerEffectUnit = 3;
-    focusedEffect = (((focusedEffect + numberOfSteps) % numberOfEffectsPerEffectUnit) + numberOfEffectsPerEffectUnit) % numberOfEffectsPerEffectUnit;
-
-    // Convert back to one-based index
-    focusedEffect += 1;
-
-    engine.setValue("[EffectRack1_EffectUnit1]", "focused_effect", focusedEffect);
-};
-
-PioneerDDJFLX6.beatFxSelectPressed = function(_channel, _control, value) {
+PioneerDDJFLX6.fxSlotSelected = function(_channel, control, value, status, group) {
     if (value === 0) { return; }
 
-    engine.setValue(PioneerDDJFLX6.focusedFxGroup(), "next_effect", value);
+    const unit = (status === 0x94) ? 1 : 2;
+    const slot = control - 0x70 + 1;
+
+    PioneerDDJFLX6.activeFxUnit = unit;
+    engine.setValue("[EffectRack1_EffectUnit" + unit + "]", "focused_effect", slot);
+    PioneerDDJFLX6.disableAllFxSlots();
+
+    // Skin-facing CO: which of the 6 slots (flat 1-6) is truly active, and
+    // which unit (1 or 2) is active. Used to avoid double-highlighting and
+    // to swap the overview sidebar between FX1's and FX2's effects.
+    engine.setValue("[Skin]", "active_fx_slot", (unit - 1) * 3 + slot);
+    engine.setValue("[Skin]", "active_fx_unit", unit);
 };
 
-PioneerDDJFLX6.beatFxSelectShiftPressed = function(_channel, _control, value) {
-    if (value === 0) { return; }
-
-    engine.setValue(PioneerDDJFLX6.focusedFxGroup(), "prev_effect", value);
-};
-
+// Reserved for a future step: these will adjust the focused effect's
+// relevant parameter (Rekordbox-style), not switch effects. No-op for now.
 PioneerDDJFLX6.beatFxLeftPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
-
-    //PioneerDDJFLX6.changeFocusedEffectBy(-1);
-    if(this.fxSelect == "")
-        return;
-
-    engine.setValue(this.fxSelect,"effect_selector",-1);
 };
 
 PioneerDDJFLX6.beatFxRightPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
-
-    //PioneerDDJFLX6.changeFocusedEffectBy(1);
-    if(this.fxSelect == "")
-        return;
-    console.log("beatFxRightPressed fxSelected: "+this.fxSelect);
-    engine.setValue(this.fxSelect,"effect_selector",1);
 };
 
 PioneerDDJFLX6.beatFxOnOffPressed = function(_channel, _control, value) {
@@ -720,14 +752,23 @@ PioneerDDJFLX6.beatFxOnOffPressed = function(_channel, _control, value) {
     engine.setValue(PioneerDDJFLX6.focusedFxGroup(), "enabled", toggleEnabled);
 };
 
+// The FLX6 has one physical ON/OFF button PER slot (not a single button
+// acting on "whichever slot is focused"). The MIDI mapping passes us the
+// exact slot's group directly, so we toggle that slot specifically.
+PioneerDDJFLX6.beatFxSlotOnOffPressed = function(_channel, _control, value, _status, group) {
+    if (value === 0) { return; }
+
+    const toggleEnabled = !engine.getValue(group, "enabled");
+    engine.setValue(group, "enabled", toggleEnabled);
+};
+
 PioneerDDJFLX6.beatFxOnOffShiftPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
 
-    engine.setParameter("[EffectRack1_EffectUnit1]", "mix", 0);
-    engine.softTakeoverIgnoreNextValue("[EffectRack1_EffectUnit1]", "mix");
+    engine.setParameter(PioneerDDJFLX6.activeFxGroup(), "mix", 0);
 
     for (let i = 1; i <= 3; i++) {
-        engine.setValue("[EffectRack1_EffectUnit1_Effect" + i + "]", "enabled", 0);
+        engine.setValue("[EffectRack1_EffectUnit" + PioneerDDJFLX6.activeFxUnit + "_Effect" + i + "]", "enabled", 0);
     }
     PioneerDDJFLX6.toggleLight(PioneerDDJFLX6.lights.beatFx, false);
     PioneerDDJFLX6.toggleLight(PioneerDDJFLX6.lights.shiftBeatFx, false);

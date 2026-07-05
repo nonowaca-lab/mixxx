@@ -292,23 +292,23 @@
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit1_Effect1]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 322 messages.</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.beatFxLevelDepthRotate</key>
+                <description>BEAT FX LEVEL/DEPTH - rotate - Adjust FX mix</description>
                 <status>0xB4</status>
                 <midino>0x02</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit2_Effect1]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 324 messages.</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.beatFxLevelDepthRotate</key>
+                <description>BEAT FX LEVEL/DEPTH - rotate - Adjust FX mix</description>
                 <status>0xB5</status>
                 <midino>0x02</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
@@ -512,23 +512,23 @@
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit1_Effect2]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 236 messages.</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.beatFxLevelDepthRotate</key>
+                <description>BEAT FX LEVEL/DEPTH - rotate - Adjust FX mix</description>
                 <status>0xB4</status>
                 <midino>0x04</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit2_Effect2]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 286 messages.</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.beatFxLevelDepthRotate</key>
+                <description>BEAT FX LEVEL/DEPTH - rotate - Adjust FX mix</description>
                 <status>0xB5</status>
                 <midino>0x04</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
@@ -712,23 +712,23 @@
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit1_Effect3]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 224 messages.</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.beatFxLevelDepthRotate</key>
+                <description>BEAT FX LEVEL/DEPTH - rotate - Adjust FX mix</description>
                 <status>0xB4</status>
                 <midino>0x06</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit2_Effect3]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 228 messages.</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.beatFxLevelDepthRotate</key>
+                <description>BEAT FX LEVEL/DEPTH - rotate - Adjust FX mix</description>
                 <status>0xB5</status>
                 <midino>0x06</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
@@ -2112,26 +2112,6 @@
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit1_Effect1]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 322 messages.</description>
-                <status>0xB4</status>
-                <midino>0x22</midino>
-                <options>
-                    <fourteen-bit-lsb/>
-                </options>
-            </control>
-            <control>
-                <group>[EffectRack1_EffectUnit2_Effect1]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 324 messages.</description>
-                <status>0xB5</status>
-                <midino>0x22</midino>
-                <options>
-                    <fourteen-bit-lsb/>
-                </options>
-            </control>
-            <control>
                 <group>[Channel1]</group>
                 <key>PioneerDDJFLX6.beatjumpPadPressed</key>
                 <description>PAD 4 (DECK1) BEAT JUMP MODE - press - Jump 2 Beats forwards</description>
@@ -2292,26 +2272,6 @@
                 </options>
             </control>
             <control>
-                <group>[EffectRack1_EffectUnit1_Effect2]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 236 messages.</description>
-                <status>0xB4</status>
-                <midino>0x24</midino>
-                <options>
-                    <fourteen-bit-lsb/>
-                </options>
-            </control>
-            <control>
-                <group>[EffectRack1_EffectUnit2_Effect2]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 286 messages.</description>
-                <status>0xB5</status>
-                <midino>0x24</midino>
-                <options>
-                    <fourteen-bit-lsb/>
-                </options>
-            </control>
-            <control>
                 <group>[Channel1]</group>
                 <key>PioneerDDJFLX6.beatjumpPadPressed</key>
                 <description>PAD 6 (DECK1) BEAT JUMP MODE - press - Jump 4 Beats forwards</description>
@@ -2433,26 +2393,6 @@
                 <midino>0x26</midino>
                 <options>
                     <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[EffectRack1_EffectUnit1_Effect3]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 224 messages.</description>
-                <status>0xB4</status>
-                <midino>0x26</midino>
-                <options>
-                    <fourteen-bit-lsb/>
-                </options>
-            </control>
-            <control>
-                <group>[EffectRack1_EffectUnit2_Effect3]</group>
-                <key>meta</key>
-                <description>MIDI Learned from 228 messages.</description>
-                <status>0xB5</status>
-                <midino>0x26</midino>
-                <options>
-                    <fourteen-bit-lsb/>
                 </options>
             </control>
             <control>
@@ -4049,8 +3989,8 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit1_Effect1]</group>
-                <key>PioneerDDJFLX6.fxEnabled</key>
-                <description>BFX FX1-1</description>
+                <key>PioneerDDJFLX6.beatFxSlotOnOffPressed</key>
+                <description>BFX FX1-1 (fixed: toggles this exact slot)</description>
                 <status>0x94</status>
                 <midino>0x47</midino>
                 <options>
@@ -4059,8 +3999,8 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit2_Effect1]</group>
-                <key>PioneerDDJFLX6.fxEnabled</key>
-                <description>BFX FX2-1</description>
+                <key>PioneerDDJFLX6.beatFxSlotOnOffPressed</key>
+                <description>BFX FX2-1 (fixed: toggles this exact slot)</description>
                 <status>0x95</status>
                 <midino>0x47</midino>
                 <options>
@@ -4155,8 +4095,8 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit1_Effect2]</group>
-                <key>PioneerDDJFLX6.fxEnabled</key>
-                <description>BFX FX1-2</description>
+                <key>PioneerDDJFLX6.beatFxSlotOnOffPressed</key>
+                <description>BFX FX1-2 (fixed: toggles this exact slot)</description>
                 <status>0x94</status>
                 <midino>0x48</midino>
                 <options>
@@ -4165,8 +4105,8 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit2_Effect2]</group>
-                <key>PioneerDDJFLX6.fxEnabled</key>
-                <description>BFX FX2-2</description>
+                <key>PioneerDDJFLX6.beatFxSlotOnOffPressed</key>
+                <description>BFX FX2-2 (fixed: toggles this exact slot)</description>
                 <status>0x95</status>
                 <midino>0x48</midino>
                 <options>
@@ -4185,8 +4125,8 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit1_Effect3]</group>
-                <key>PioneerDDJFLX6.fxEnabled</key>
-                <description>BFX FX1-3</description>
+                <key>PioneerDDJFLX6.beatFxSlotOnOffPressed</key>
+                <description>BFX FX1-3 (fixed: toggles this exact slot)</description>
                 <status>0x94</status>
                 <midino>0x49</midino>
                 <options>
@@ -4195,8 +4135,8 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit2_Effect3]</group>
-                <key>PioneerDDJFLX6.fxEnabled</key>
-                <description>BFX FX2-3</description>
+                <key>PioneerDDJFLX6.beatFxSlotOnOffPressed</key>
+                <description>BFX FX2-3 (fixed: toggles this exact slot)</description>
                 <status>0x95</status>
                 <midino>0x49</midino>
                 <options>
@@ -4839,10 +4779,60 @@
             </control>
             <control>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJFLX6.beatFxSelectPressed</key>
-                <description>BEAT FX SELECT - press once - select next effect</description>
+                <key>PioneerDDJFLX6.fxSlotSelected</key>
+                <description>FX SELECT: hardware reports Unit1 Slot1 chosen</description>
                 <status>0x94</status>
-                <midino>0x63</midino>
+                <midino>0x70</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.fxSlotSelected</key>
+                <description>FX SELECT: hardware reports Unit1 Slot2 chosen</description>
+                <status>0x94</status>
+                <midino>0x71</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJFLX6.fxSlotSelected</key>
+                <description>FX SELECT: hardware reports Unit1 Slot3 chosen</description>
+                <status>0x94</status>
+                <midino>0x72</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>PioneerDDJFLX6.fxSlotSelected</key>
+                <description>FX SELECT: hardware reports Unit2 Slot1 chosen</description>
+                <status>0x95</status>
+                <midino>0x70</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>PioneerDDJFLX6.fxSlotSelected</key>
+                <description>FX SELECT: hardware reports Unit2 Slot2 chosen</description>
+                <status>0x95</status>
+                <midino>0x71</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>PioneerDDJFLX6.fxSlotSelected</key>
+                <description>FX SELECT: hardware reports Unit2 Slot3 chosen</description>
+                <status>0x95</status>
+                <midino>0x72</midino>
                 <options>
                     <script-binding/>
                 </options>

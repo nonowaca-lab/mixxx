@@ -188,7 +188,13 @@
                         <Size>0me,26max</Size>
                       </EffectSelector>
                     </Children>
-                  </WidgetGroup>
+                  
+    <Connection>
+      <ConfigKey>[Skin],active_fx_slot</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+      <Transform><IsEqual>1</IsEqual></Transform>
+    </Connection>
+  </WidgetGroup>
                   <!-- Parameter knobs row (p1 p2 p3) — auto-hide when not loaded -->
                   <WidgetGroup>
                     <ObjectName>FXSlotKnobRow</ObjectName>
@@ -272,7 +278,13 @@
                       <EffectMetaKnob><ObjectName>FXEffectMetaKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_small_green.svg</Knob><EffectUnit>1</EffectUnit><Effect>2</Effect><Connection><ConfigKey>[EffectRack1_EffectUnit1_Effect2],meta</ConfigKey></Connection></EffectMetaKnob>
                       <EffectSelector><ObjectName>FXSlotSelector</ObjectName><TooltipId>effect_selector</TooltipId><EffectRack>1</EffectRack><EffectUnit>1</EffectUnit><Effect>2</Effect><Elide>right</Elide><Size>0me,26max</Size></EffectSelector>
                     </Children>
-                  </WidgetGroup>
+                  
+    <Connection>
+      <ConfigKey>[Skin],active_fx_slot</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+      <Transform><IsEqual>2</IsEqual></Transform>
+    </Connection>
+  </WidgetGroup>
                   <WidgetGroup>
                     <ObjectName>FXSlotKnobRow</ObjectName>
                     <Layout>horizontal</Layout>
@@ -301,7 +313,13 @@
                       <EffectMetaKnob><ObjectName>FXEffectMetaKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_small_green.svg</Knob><EffectUnit>1</EffectUnit><Effect>3</Effect><Connection><ConfigKey>[EffectRack1_EffectUnit1_Effect3],meta</ConfigKey></Connection></EffectMetaKnob>
                       <EffectSelector><ObjectName>FXSlotSelector</ObjectName><TooltipId>effect_selector</TooltipId><EffectRack>1</EffectRack><EffectUnit>1</EffectUnit><Effect>3</Effect><Elide>right</Elide><Size>0me,26max</Size></EffectSelector>
                     </Children>
-                  </WidgetGroup>
+                  
+    <Connection>
+      <ConfigKey>[Skin],active_fx_slot</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+      <Transform><IsEqual>3</IsEqual></Transform>
+    </Connection>
+  </WidgetGroup>
                   <WidgetGroup>
                     <ObjectName>FXSlotKnobRow</ObjectName>
                     <Layout>horizontal</Layout>
@@ -353,7 +371,13 @@
                   <PushButton><ObjectName>FXSlotEnabled</ObjectName><Size>34max,30max</Size><NumberStates>2</NumberStates><State><Number>0</Number><Text>Off</Text></State><State><Number>1</Number><Text>On</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect1],enabled</ConfigKey></Connection></PushButton>
                   <EffectMetaKnob><ObjectName>FXEffectMetaKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_small_green.svg</Knob><EffectUnit>2</EffectUnit><Effect>1</Effect><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect1],meta</ConfigKey></Connection></EffectMetaKnob>
                   <EffectSelector><ObjectName>FXSlotSelector</ObjectName><TooltipId>effect_selector</TooltipId><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>1</Effect><Elide>right</Elide><Size>0me,26max</Size></EffectSelector>
-                </Children></WidgetGroup>
+                </Children>
+    <Connection>
+      <ConfigKey>[Skin],active_fx_slot</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+      <Transform><IsEqual>4</IsEqual></Transform>
+    </Connection>
+  </WidgetGroup>
                 <WidgetGroup><ObjectName>FXSlotKnobRow</ObjectName><Layout>horizontal</Layout><Size>0me,44max</Size><Children>
                   <WidgetGroup><ObjectName>FXKnobCell</ObjectName><Layout>vertical</Layout><Size>0me,44max</Size><Children><EffectParameterName><ObjectName>FXKnobLabel</ObjectName><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>1</Effect><EffectParameter>1</EffectParameter><Elide>right</Elide></EffectParameterName><EffectParameterKnobComposed><ObjectName>FXParamKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_fx_blue.svg</Knob><EffectUnitGroup>[EffectRack1_EffectUnit2]</EffectUnitGroup><Effect>1</Effect><EffectParameter>1</EffectParameter><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect1],parameter1</ConfigKey></Connection></EffectParameterKnobComposed></Children><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect1],parameter1_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
                   <WidgetGroup><ObjectName>FXKnobCell</ObjectName><Layout>vertical</Layout><Size>0me,44max</Size><Children><EffectParameterName><ObjectName>FXKnobLabel</ObjectName><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>1</Effect><EffectParameter>2</EffectParameter><Elide>right</Elide></EffectParameterName><EffectParameterKnobComposed><ObjectName>FXParamKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_fx_blue.svg</Knob><EffectUnitGroup>[EffectRack1_EffectUnit2]</EffectUnitGroup><Effect>1</Effect><EffectParameter>2</EffectParameter><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect1],parameter2</ConfigKey></Connection></EffectParameterKnobComposed></Children><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect1],parameter2_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
@@ -367,7 +391,13 @@
                   <PushButton><ObjectName>FXSlotEnabled</ObjectName><Size>34max,30max</Size><NumberStates>2</NumberStates><State><Number>0</Number><Text>Off</Text></State><State><Number>1</Number><Text>On</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect2],enabled</ConfigKey></Connection></PushButton>
                   <EffectMetaKnob><ObjectName>FXEffectMetaKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_small_green.svg</Knob><EffectUnit>2</EffectUnit><Effect>2</Effect><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect2],meta</ConfigKey></Connection></EffectMetaKnob>
                   <EffectSelector><ObjectName>FXSlotSelector</ObjectName><TooltipId>effect_selector</TooltipId><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>2</Effect><Elide>right</Elide><Size>0me,26max</Size></EffectSelector>
-                </Children></WidgetGroup>
+                </Children>
+    <Connection>
+      <ConfigKey>[Skin],active_fx_slot</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+      <Transform><IsEqual>5</IsEqual></Transform>
+    </Connection>
+  </WidgetGroup>
                 <WidgetGroup><ObjectName>FXSlotKnobRow</ObjectName><Layout>horizontal</Layout><Size>0me,44max</Size><Children>
                   <WidgetGroup><ObjectName>FXKnobCell</ObjectName><Layout>vertical</Layout><Size>0me,44max</Size><Children><EffectParameterName><ObjectName>FXKnobLabel</ObjectName><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>2</Effect><EffectParameter>1</EffectParameter><Elide>right</Elide></EffectParameterName><EffectParameterKnobComposed><ObjectName>FXParamKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_fx_blue.svg</Knob><EffectUnitGroup>[EffectRack1_EffectUnit2]</EffectUnitGroup><Effect>2</Effect><EffectParameter>1</EffectParameter><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect2],parameter1</ConfigKey></Connection></EffectParameterKnobComposed></Children><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect2],parameter1_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
                   <WidgetGroup><ObjectName>FXKnobCell</ObjectName><Layout>vertical</Layout><Size>0me,44max</Size><Children><EffectParameterName><ObjectName>FXKnobLabel</ObjectName><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>2</Effect><EffectParameter>2</EffectParameter><Elide>right</Elide></EffectParameterName><EffectParameterKnobComposed><ObjectName>FXParamKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_fx_blue.svg</Knob><EffectUnitGroup>[EffectRack1_EffectUnit2]</EffectUnitGroup><Effect>2</Effect><EffectParameter>2</EffectParameter><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect2],parameter2</ConfigKey></Connection></EffectParameterKnobComposed></Children><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect2],parameter2_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
@@ -381,7 +411,13 @@
                   <PushButton><ObjectName>FXSlotEnabled</ObjectName><Size>34max,30max</Size><NumberStates>2</NumberStates><State><Number>0</Number><Text>Off</Text></State><State><Number>1</Number><Text>On</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect3],enabled</ConfigKey></Connection></PushButton>
                   <EffectMetaKnob><ObjectName>FXEffectMetaKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_small_green.svg</Knob><EffectUnit>2</EffectUnit><Effect>3</Effect><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect3],meta</ConfigKey></Connection></EffectMetaKnob>
                   <EffectSelector><ObjectName>FXSlotSelector</ObjectName><TooltipId>effect_selector</TooltipId><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>3</Effect><Elide>right</Elide><Size>0me,26max</Size></EffectSelector>
-                </Children></WidgetGroup>
+                </Children>
+    <Connection>
+      <ConfigKey>[Skin],active_fx_slot</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+      <Transform><IsEqual>6</IsEqual></Transform>
+    </Connection>
+  </WidgetGroup>
                 <WidgetGroup><ObjectName>FXSlotKnobRow</ObjectName><Layout>horizontal</Layout><Size>0me,44max</Size><Children>
                   <WidgetGroup><ObjectName>FXKnobCell</ObjectName><Layout>vertical</Layout><Size>0me,44max</Size><Children><EffectParameterName><ObjectName>FXKnobLabel</ObjectName><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>3</Effect><EffectParameter>1</EffectParameter><Elide>right</Elide></EffectParameterName><EffectParameterKnobComposed><ObjectName>FXParamKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_fx_blue.svg</Knob><EffectUnitGroup>[EffectRack1_EffectUnit2]</EffectUnitGroup><Effect>3</Effect><EffectParameter>1</EffectParameter><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect3],parameter1</ConfigKey></Connection></EffectParameterKnobComposed></Children><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect3],parameter1_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
                   <WidgetGroup><ObjectName>FXKnobCell</ObjectName><Layout>vertical</Layout><Size>0me,44max</Size><Children><EffectParameterName><ObjectName>FXKnobLabel</ObjectName><EffectRack>1</EffectRack><EffectUnit>2</EffectUnit><Effect>3</Effect><EffectParameter>2</EffectParameter><Elide>right</Elide></EffectParameterName><EffectParameterKnobComposed><ObjectName>FXParamKnob</ObjectName><Size>26f,26f</Size><BackPath scalemode="STRETCH">icons/knobs/knob_bg_fx.svg</BackPath><Knob>icons/knobs/knob_indicator_fx_blue.svg</Knob><EffectUnitGroup>[EffectRack1_EffectUnit2]</EffectUnitGroup><Effect>3</Effect><EffectParameter>2</EffectParameter><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect3],parameter2</ConfigKey></Connection></EffectParameterKnobComposed></Children><Connection><ConfigKey>[EffectRack1_EffectUnit2_Effect3],parameter2_loaded</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup>
