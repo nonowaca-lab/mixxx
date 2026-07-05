@@ -234,10 +234,12 @@ PioneerDDJFLX4.init = function() {
 
     engine.softTakeover("[Channel1]", "rate", true);
     engine.softTakeover("[Channel2]", "rate", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1_Effect1]", "meta", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1_Effect2]", "meta", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1_Effect3]", "meta", true);
-    engine.softTakeover("[EffectRack1_EffectUnit1]", "mix", true);
+    // NOTE: soft-takeover on "meta" was intentionally removed. Rekordbox-style
+    // behavior pins meta at 100% permanently (see the loaded_effect
+    // connections in the slot-init loop below) and no physical control
+    // writes to it anymore, so soft-takeover tracking would only silently
+    // block our own forced writes to 1.0.
+    // soft-takeover on mix removed for testing (see beatFxLevelDepthRotate)
 
     for (var i = 1; i <= 16; ++i) {
         engine.makeConnection("[Sampler" + i + "]", "play", PioneerDDJFLX4.samplerPlayOutputCallbackFunction);
@@ -258,6 +260,16 @@ PioneerDDJFLX4.init = function() {
 
     for (i = 1; i <= 3; i++) {
         engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + i +"]", "enabled", PioneerDDJFLX4.toggleFxLight);
+        // Rekordbox-style: keep the effect's "meta" superknob pinned at 100%.
+        // The relevant per-effect parameter is driven separately by the
+        // Beat FX left/right arrows, not by this knob.
+        engine.setParameter("[EffectRack1_EffectUnit1_Effect" + i + "]", "meta", 1.0);
+        (function(slotIndex) {
+            engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "loaded_effect",
+                function() {
+                    engine.setParameter("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "meta", 1.0);
+                });
+        })(i);
     }
     engine.makeConnection("[EffectRack1_EffectUnit1]", "focused_effect", PioneerDDJFLX4.toggleFxLight);
 
@@ -300,13 +312,7 @@ PioneerDDJFLX4.focusedFxGroup = function() {
 };
 
 PioneerDDJFLX4.beatFxLevelDepthRotate = function(_channel, _control, value) {
-    if (PioneerDDJFLX4.shiftButtonDown[0] || PioneerDDJFLX4.shiftButtonDown[1]) {
-        engine.softTakeoverIgnoreNextValue("[EffectRack1_EffectUnit1]", "mix");
-        engine.setParameter(PioneerDDJFLX4.focusedFxGroup(), "meta", value / 0x7F);
-    } else {
-        engine.softTakeoverIgnoreNextValue(PioneerDDJFLX4.focusedFxGroup(), "meta");
-        engine.setParameter("[EffectRack1_EffectUnit1]", "mix", value / 0x7F);
-    }
+    engine.setParameter("[EffectRack1_EffectUnit1]", "mix", value / 0x7F);
 };
 
 PioneerDDJFLX4.changeFocusedEffectBy = function(numberOfSteps) {
