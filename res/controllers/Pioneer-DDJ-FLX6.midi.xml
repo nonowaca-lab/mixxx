@@ -752,6 +752,46 @@
                 </options>
             </control>
             <control>
+                <description>SHIFT + BEAT RIGHT (DECK1) - press - Tap Tempo</description>
+                <group>[Channel1]</group>
+                <key>bpm_tap</key>
+                <status>0x94</status>
+                <midino>0x6B</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT + BEAT RIGHT (DECK2) - press - Tap Tempo</description>
+                <group>[Channel2]</group>
+                <key>bpm_tap</key>
+                <status>0x95</status>
+                <midino>0x6B</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT + BEAT LEFT (DECK1) - press - Undo last BPM adjustment</description>
+                <group>[Channel1]</group>
+                <key>beats_undo_adjustment</key>
+                <status>0x94</status>
+                <midino>0x66</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT + BEAT LEFT (DECK2) - press - Undo last BPM adjustment</description>
+                <group>[Channel2]</group>
+                <key>beats_undo_adjustment</key>
+                <status>0x95</status>
+                <midino>0x66</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
                 <group>[Channel1]</group>
                 <key>hotcue_8_activate</key>
                 <description>PAD 8 (DECK1) HOT CUE MODE - press - set hotcue</description>
