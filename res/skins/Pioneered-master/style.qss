@@ -878,10 +878,24 @@ WBeatSpinBox::up-button {
 /************************************************************************/
 
 #BeatgridOverlayBPMMinus1, #BeatgridOverlayBPMPlus1,
-#BeatgridOverlayBPMMinus2, #BeatgridOverlayBPMPlus2 {
-  font-size: 11px;
+#BeatgridOverlayBPMMinus2, #BeatgridOverlayBPMPlus2,
+#BeatgridOverlayBPMHalve1, #BeatgridOverlayBPMDouble1,
+#BeatgridOverlayBPMHalve2, #BeatgridOverlayBPMDouble2 {
+  background-color: #32323c;
+  border: 1px solid #4a4a56;
+  border-radius: 2px;
+  color: #e5e6ea;
+  font-size: 12px;
   font-weight: bold;
   margin: 1px;
+  min-height: 20px;
+  min-width: 40px;
+}
+#BeatgridOverlayBPMMinus1:hover, #BeatgridOverlayBPMPlus1:hover,
+#BeatgridOverlayBPMMinus2:hover, #BeatgridOverlayBPMPlus2:hover,
+#BeatgridOverlayBPMHalve1:hover, #BeatgridOverlayBPMDouble1:hover,
+#BeatgridOverlayBPMHalve2:hover, #BeatgridOverlayBPMDouble2:hover {
+  background-color: #45454f;
 }
 
 #BeatgridOverlayQuantize1, #BeatgridOverlayQuantize2 {
@@ -948,4 +962,36 @@ WBeatSpinBox::up-button {
 
 #FXParamKnob {
   margin: 1px auto;
+}
+
+/* ===== BPM Editor (click to Tap/Edit, edits file BPM) ===== */
+WBpmEditor,
+#BpmClickOverlay {
+  border: none;
+  background-color: transparent;
+}
+#BpmClickOverlay,
+#BpmTapButton,
+#BpmTapButton:focus {
+  background-color: transparent;
+}
+#BpmTapSelectButton, #BpmEditSelectButton {
+  background-color: #2d85cd;
+  color: #e5e6ea;
+  border: none;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: bold;
+}
+#BpmTapSelectButton:hover, #BpmEditSelectButton:hover {
+  background-color: #3a96de;
+}
+WBpmEditor QDoubleSpinBox,
+#BpmSpinBox {
+  background-color: #1a1a20;
+  color: #e5e6ea;
+  border: 1px solid #4a4a56;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: bold;
 }
