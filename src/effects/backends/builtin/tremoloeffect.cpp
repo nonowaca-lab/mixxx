@@ -21,17 +21,11 @@ EffectManifestPointer TremoloEffect::getManifest() {
     pManifest->setDescription(QObject::tr(
             "Cycles the volume up and down"));
 
-    EffectManifestParameterPointer depth = pManifest->addParameter();
-    depth->setId("depth");
-    depth->setName(QObject::tr("Depth"));
-    depth->setShortName(QObject::tr("Depth"));
-    depth->setDescription(QObject::tr(
-            "How much the effect changes the volume"));
-    depth->setValueScaler(EffectManifestParameter::ValueScaler::Linear);
-    depth->setUnitsHint(EffectManifestParameter::UnitsHint::Unknown);
-    depth->setDefaultLinkType(EffectManifestParameter::LinkType::Linked);
-    depth->setRange(0, 1, 1);
-
+    // NOTE(pi-fork): Rate is declared BEFORE Depth on purpose, so that Rate
+    // becomes parameter1 (the one our Rekordbox-style Beat FX left/right
+    // arrows target) instead of Depth. loadEngineEffectParameters() looks
+    // parameters up by name, not position, so this is purely cosmetic/index
+    // reordering and changes no audio behavior.
     EffectManifestParameterPointer rate = pManifest->addParameter();
     rate->setId("rate");
     rate->setName(QObject::tr("Rate"));
@@ -44,6 +38,17 @@ EffectManifestPointer TremoloEffect::getManifest() {
             EffectManifestParameter::ValueScaler::Logarithmic);
     rate->setUnitsHint(EffectManifestParameter::UnitsHint::Beats);
     rate->setRange(1.0 / 4, 1, 8);
+
+    EffectManifestParameterPointer depth = pManifest->addParameter();
+    depth->setId("depth");
+    depth->setName(QObject::tr("Depth"));
+    depth->setShortName(QObject::tr("Depth"));
+    depth->setDescription(QObject::tr(
+            "How much the effect changes the volume"));
+    depth->setValueScaler(EffectManifestParameter::ValueScaler::Linear);
+    depth->setUnitsHint(EffectManifestParameter::UnitsHint::Unknown);
+    depth->setDefaultLinkType(EffectManifestParameter::LinkType::Linked);
+    depth->setRange(0, 1, 1);
 
     EffectManifestParameterPointer width = pManifest->addParameter();
     width->setId("width");
