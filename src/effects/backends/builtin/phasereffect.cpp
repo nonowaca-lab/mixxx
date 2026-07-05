@@ -78,7 +78,8 @@ EffectManifestPointer PhaserEffect::getManifest() {
     depth->setValueScaler(EffectManifestParameter::ValueScaler::Linear);
     depth->setUnitsHint(EffectManifestParameter::UnitsHint::Unknown);
     depth->setDefaultLinkType(EffectManifestParameter::LinkType::Linked);
-    depth->setRange(0.5, 0.5, 1.0);
+    // NOTE(pi-fork): widened to 0-1 so the meta knob can reach true silence/bypass.
+    depth->setRange(0.0, 0.5, 1.0);
 
     EffectManifestParameterPointer triplet = pManifest->addParameter();
     triplet->setId("triplet");

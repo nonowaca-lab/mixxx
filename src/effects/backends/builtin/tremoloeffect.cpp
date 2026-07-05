@@ -37,7 +37,8 @@ EffectManifestPointer TremoloEffect::getManifest() {
     rate->setValueScaler(
             EffectManifestParameter::ValueScaler::Logarithmic);
     rate->setUnitsHint(EffectManifestParameter::UnitsHint::Beats);
-    rate->setRange(1.0 / 4, 1, 8);
+    // NOTE(pi-fork): widened to match Rekordbox Trans effect range (1/32-32).
+    rate->setRange(1.0 / 32, 1, 32);
 
     EffectManifestParameterPointer depth = pManifest->addParameter();
     depth->setId("depth");
@@ -59,7 +60,8 @@ EffectManifestPointer TremoloEffect::getManifest() {
             "10% - 90% of the effect period"));
     width->setValueScaler(EffectManifestParameter::ValueScaler::Linear);
     width->setUnitsHint(EffectManifestParameter::UnitsHint::Unknown);
-    width->setRange(0.1, 0.5, 0.9);
+    // NOTE(pi-fork): widened to 0-1 so the meta knob can reach true full width.
+    width->setRange(0.0, 0.5, 1.0);
 
     EffectManifestParameterPointer waveform = pManifest->addParameter();
     waveform->setId("waveform");
