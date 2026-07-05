@@ -48,6 +48,10 @@
 var PioneerDDJFLX4 = {};
 
 PioneerDDJFLX4.lights = {
+    smartCfx: {
+        status: 0x96,
+        data1: 0x00,
+    },
     beatFx: {
         status: 0x94,
         data1: 0x47,
@@ -224,6 +228,7 @@ PioneerDDJFLX4.toggleLight = function(midiIn, active) {
 //
 
 PioneerDDJFLX4.init = function() {
+
     engine.setValue("[Skin]", "active_fx_unit", 1);
     engine.setValue("[Skin]", "active_fx_slot", 1);
     engine.setValue("[EffectRack1_EffectUnit1]", "focused_effect", 1);
@@ -263,17 +268,11 @@ PioneerDDJFLX4.init = function() {
 
     for (i = 1; i <= 3; i++) {
         engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + i +"]", "enabled", PioneerDDJFLX4.toggleFxLight);
-        // Rekordbox-style: keep the effect's "meta" superknob pinned at 100%.
-        // The relevant per-effect parameter is driven separately by the
-        // Beat FX left/right arrows, not by this knob.
-        engine.setParameter("[EffectRack1_EffectUnit1_Effect" + i + "]", "meta", 1.0);
-        (function(slotIndex) {
-            engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "loaded_effect",
-                function() {
-                    engine.setParameter("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "meta", 1.0);
-                });
-        })(i);
     }
+    // LEVEL/DEPTH knob now controls meta directly (chosen per-effect via
+    // mouse link buttons). "mix" is pinned at 100% permanently instead,
+    // since the mouse-clickable mix knob in the FX menu is retired.
+    engine.setValue("[EffectRack1_EffectUnit1]", "mix", 1.0);
     engine.makeConnection("[EffectRack1_EffectUnit1]", "focused_effect", PioneerDDJFLX4.toggleFxLight);
 
     // query the controller for current control positions on startup
@@ -315,7 +314,8 @@ PioneerDDJFLX4.focusedFxGroup = function() {
 };
 
 PioneerDDJFLX4.beatFxLevelDepthRotate = function(_channel, _control, value) {
-    engine.setParameter("[EffectRack1_EffectUnit1]", "mix", value / 0x7F);
+    print("SANITYCHECK_MOLETTE value=" + value);
+    engine.setParameter(PioneerDDJFLX4.focusedFxGroup(), "meta", value / 0x7F);
 };
 
 PioneerDDJFLX4.changeFocusedEffectBy = function(numberOfSteps) {
@@ -365,16 +365,29 @@ PioneerDDJFLX4.beatFxSelectShiftPressed = function(_channel, _control, value) {
     PioneerDDJFLX4.disableAllFxSlots();
 };
 
+// Adjusts parameter1 of the focused FX slot in fixed steps on the
+// normalized (0-1) scale. For Logarithmic/LogarithmicInverse params
+// spanning exactly 10 octaves (1/32 to 32, e.g. Tremolo Rate, Flanger
+// Speed), this naturally lands on clean power-of-2 values every step:
+// 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4, 8, 16, 32.
+PioneerDDJFLX4.kBeatFxParamStep = 1.0 / 10;
+
+PioneerDDJFLX4.adjustFocusedParameterBy = function(direction) {
+    const group = PioneerDDJFLX4.focusedFxGroup();
+    const current = engine.getParameter(group, "parameter1");
+    let next = current + (direction * PioneerDDJFLX4.kBeatFxParamStep);
+    next = Math.max(0, Math.min(1, next));
+    engine.setParameter(group, "parameter1", next);
+};
+
 PioneerDDJFLX4.beatFxLeftPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
-
-    PioneerDDJFLX4.changeFocusedEffectBy(-1);
+    PioneerDDJFLX4.adjustFocusedParameterBy(1);
 };
 
 PioneerDDJFLX4.beatFxRightPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
-
-    PioneerDDJFLX4.changeFocusedEffectBy(1);
+    PioneerDDJFLX4.adjustFocusedParameterBy(-1);
 };
 
 PioneerDDJFLX4.beatFxOnOffPressed = function(_channel, _control, value) {
@@ -831,4 +844,61 @@ PioneerDDJFLX4.shutdown = function() {
     // stop any flashing lights
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.beatFx, false);
     PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.shiftBeatFx, false);
+};
+
+// TEMP TEST: cycle next_effect on QuickEffectRack1_Channel1 every time
+// this fake function is called - trigger manually via a keyboard shortcut test
+PioneerDDJFLX4.TEST_cycleQuickFx = function() {
+    engine.setValue("[QuickEffectRack1_[Channel1]]", "next_effect", 1);
+};
+
+// ============================================================
+// SMART CFX (Rekordbox-style)
+// Repress toggles between normal Filter and a creative effect,
+// loaded simultaneously into BOTH decks' QuickEffectRack slot.
+// SHIFT+press (while active) cycles to the next creative effect.
+// ============================================================
+PioneerDDJFLX4.kFilterEffectIndex = 17;
+PioneerDDJFLX4.kSmartCfxEffects = [
+    { name: "Phantom Echo", index: 18 },
+    { name: "Reflect Echo", index: 16 },
+    { name: "Mobius Echo",  index: 6  },
+    { name: "Vaporize",     index: 27 },
+    { name: "Noise Chop",   index: 15 },
+    { name: "Cyber Jet",    index: 23 },
+    { name: "Cyber Pitch",  index: 7  },
+    { name: "Twister",      index: 8  },
+];
+PioneerDDJFLX4.smartCfxActive = false;
+PioneerDDJFLX4.smartCfxSelectedIndex = 0;
+
+PioneerDDJFLX4.smartCfxLoadEffect = function(effectIndex) {
+    engine.setValue("[QuickEffectRack1_[Channel1]_Effect1]", "loaded_effect", effectIndex);
+    engine.setValue("[QuickEffectRack1_[Channel2]_Effect1]", "loaded_effect", effectIndex);
+};
+
+PioneerDDJFLX4.smartCfxButtonPressed = function(_channel, _control, value) {
+    if (value === 0) { return; }
+
+    // Plain press: toggle between Filter and the currently-selected creative effect
+    PioneerDDJFLX4.smartCfxActive = !PioneerDDJFLX4.smartCfxActive;
+    if (PioneerDDJFLX4.smartCfxActive) {
+        const fx = PioneerDDJFLX4.kSmartCfxEffects[PioneerDDJFLX4.smartCfxSelectedIndex];
+        PioneerDDJFLX4.smartCfxLoadEffect(fx.index);
+        // TODO: show translucent popup with fx.name
+    } else {
+        PioneerDDJFLX4.smartCfxLoadEffect(PioneerDDJFLX4.kFilterEffectIndex);
+    }
+    PioneerDDJFLX4.toggleLight(PioneerDDJFLX4.lights.smartCfx, PioneerDDJFLX4.smartCfxActive);
+};
+
+PioneerDDJFLX4.smartCfxShiftPressed = function(_channel, _control, value) {
+    if (value === 0) { return; }
+    if (!PioneerDDJFLX4.smartCfxActive) { return; }
+
+    PioneerDDJFLX4.smartCfxSelectedIndex =
+        (PioneerDDJFLX4.smartCfxSelectedIndex + 1) % PioneerDDJFLX4.kSmartCfxEffects.length;
+    const fx = PioneerDDJFLX4.kSmartCfxEffects[PioneerDDJFLX4.smartCfxSelectedIndex];
+    PioneerDDJFLX4.smartCfxLoadEffect(fx.index);
+    // TODO: show translucent popup with fx.name
 };
