@@ -2359,6 +2359,94 @@
                     <Script-Binding/>
                 </options>
             </control>
+
+            <control>
+                <description>PAD FX1 - deck1 pad1 - toggle Pad FX slot 1</description>
+                <group>[EffectRack1_EffectUnit3_Effect1]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x97</status>
+                <midino>0x10</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck1 pad2 - toggle Pad FX slot 2</description>
+                <group>[EffectRack1_EffectUnit3_Effect2]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x97</status>
+                <midino>0x11</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck1 pad3 - toggle Pad FX slot 3</description>
+                <group>[EffectRack1_EffectUnit3_Effect3]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x97</status>
+                <midino>0x12</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck1 pad4 - toggle Pad FX slot 4</description>
+                <group>[EffectRack1_EffectUnit3_Effect4]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x97</status>
+                <midino>0x13</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck2 pad1 - toggle Pad FX slot 1</description>
+                <group>[EffectRack1_EffectUnit4_Effect1]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x99</status>
+                <midino>0x10</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck2 pad2 - toggle Pad FX slot 2</description>
+                <group>[EffectRack1_EffectUnit4_Effect2]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x99</status>
+                <midino>0x11</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck2 pad3 - toggle Pad FX slot 3</description>
+                <group>[EffectRack1_EffectUnit4_Effect3]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x99</status>
+                <midino>0x12</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD FX1 - deck2 pad4 - toggle Pad FX slot 4</description>
+                <group>[EffectRack1_EffectUnit4_Effect4]</group>
+                <key>PioneerDDJFLX4.padFxTogglePressed</key>
+                <status>0x99</status>
+                <midino>0x13</midino>
+                <options>
+                    <Script-Binding/>
+                </options>
+            </control>
 </controls>
         <outputs>
             <!-- PLAY -->

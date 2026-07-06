@@ -228,6 +228,8 @@ PioneerDDJFLX4.toggleLight = function(midiIn, active) {
 //
 
 PioneerDDJFLX4.init = function() {
+    PioneerDDJFLX4.padFxInit();
+
 
     engine.setValue("[Skin]", "active_fx_unit", 1);
     engine.setValue("[Skin]", "active_fx_slot", 1);
@@ -901,4 +903,53 @@ PioneerDDJFLX4.smartCfxShiftPressed = function(_channel, _control, value) {
     const fx = PioneerDDJFLX4.kSmartCfxEffects[PioneerDDJFLX4.smartCfxSelectedIndex];
     PioneerDDJFLX4.smartCfxLoadEffect(fx.index);
     // TODO: show translucent popup with fx.name
+};
+
+// ============================================================
+// PAD FX (8 slots = Unit3 (Deck1) + Unit4 (Deck2), one-way synced)
+// Unit3 is the "master" the user edits via mouse in the FX menu;
+// Unit4 silently mirrors it (effect choice + all parameters), so
+// both decks always have identical effects/settings loaded. Each
+// deck's pads independently enable/disable their OWN unit's slot -
+// that part is intentionally NOT synced.
+// ============================================================
+PioneerDDJFLX4.padFxSyncSlot = function(slotNumber) {
+    const src = "[EffectRack1_EffectUnit3_Effect" + slotNumber + "]";
+    const dst = "[EffectRack1_EffectUnit4_Effect" + slotNumber + "]";
+
+    engine.makeConnection(src, "loaded_effect", function(value) {
+        engine.setValue(dst, "loaded_effect", value);
+    });
+    engine.makeConnection(src, "meta", function(value) {
+        engine.setValue(dst, "meta", value);
+    });
+    for (let p = 1; p <= 3; p++) {
+        engine.makeConnection(src, "parameter" + p, function(value) {
+            engine.setValue(dst, "parameter" + p, value);
+        });
+    }
+};
+
+PioneerDDJFLX4.padFxInit = function() {
+    // Fixed routing: Unit3 always feeds Deck1, Unit4 always feeds Deck2.
+    engine.setValue("[EffectRack1_EffectUnit3]", "group_[Channel1]_enable", 1);
+    engine.setValue("[EffectRack1_EffectUnit4]", "group_[Channel2]_enable", 1);
+    // No mix knob in the menu: mix is pinned at 100% permanently, each
+    // effect's own meta knob (per-slot, via link buttons) is the only
+    // adjustable control besides the deck pads themselves.
+    engine.setValue("[EffectRack1_EffectUnit3]", "mix", 1.0);
+    engine.setValue("[EffectRack1_EffectUnit4]", "mix", 1.0);
+
+    for (let slot = 1; slot <= 4; slot++) {
+        PioneerDDJFLX4.padFxSyncSlot(slot);
+    }
+};
+
+// Pad FX1 mode: 4 pads toggle enable on that deck's own effect unit
+// (Unit3 for deck1, Unit4 for deck2). Effect choice/params are shared
+// via padFxSyncSlot(); enable state is intentionally independent per deck.
+PioneerDDJFLX4.padFxTogglePressed = function(_channel, _control, value, _status, group) {
+    if (value === 0) { return; }
+    const current = engine.getValue(group, "enabled");
+    engine.setValue(group, "enabled", current ? 0 : 1);
 };
