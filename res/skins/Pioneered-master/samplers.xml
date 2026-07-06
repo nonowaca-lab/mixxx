@@ -3,6 +3,20 @@
     <ObjectName>Samplers</ObjectName>
     <Layout>horizontal</Layout>
     <Children>
+      <!-- Smart CFX: currently loaded effect name (applies to both decks) -->
+      <WidgetGroup>
+        <ObjectName>SmartCfxNamePanel</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>150f,26f</Size>
+        <Children>
+          <EffectName>
+            <ObjectName>SmartCfxCurrentName</ObjectName>
+            <EffectUnitGroup>[QuickEffectRack1_[Channel1]]</EffectUnitGroup>
+            <Effect>1</Effect>
+            <Alignment>center</Alignment>
+          </EffectName>
+        </Children>
+      </WidgetGroup>
       <WidgetGroup>
         <ObjectName>SamplersDeck1</ObjectName>
         <Layout>vertical</Layout>
