@@ -355,6 +355,11 @@ PioneerDDJFLX4.disableAllFxSlots = function() {
 
 PioneerDDJFLX4.beatFxSelectPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
+    print("PADFX_UNIT3_CHECK mix=" + engine.getValue("[EffectRack1_EffectUnit3]", "mix") +
+          " chanEnable=" + engine.getValue("[EffectRack1_EffectUnit3]", "group_[Channel1]_enable") +
+          " slot1enabled=" + engine.getValue("[EffectRack1_EffectUnit3_Effect1]", "enabled") +
+          " slot1loaded=" + engine.getValue("[EffectRack1_EffectUnit3_Effect1]", "loaded_effect") +
+          " slot1meta=" + engine.getValue("[EffectRack1_EffectUnit3_Effect1]", "meta"));
 
     PioneerDDJFLX4.changeFocusedEffectBy(1);
     PioneerDDJFLX4.disableAllFxSlots();
@@ -949,7 +954,7 @@ PioneerDDJFLX4.padFxInit = function() {
 // (Unit3 for deck1, Unit4 for deck2). Effect choice/params are shared
 // via padFxSyncSlot(); enable state is intentionally independent per deck.
 PioneerDDJFLX4.padFxTogglePressed = function(_channel, _control, value, _status, group) {
-    if (value === 0) { return; }
-    const current = engine.getValue(group, "enabled");
-    engine.setValue(group, "enabled", current ? 0 : 1);
+    // Hold behavior: effect is active only while the pad is physically
+    // held down (value=127 on press, value=0 on release).
+    engine.setValue(group, "enabled", value > 0 ? 1 : 0);
 };
