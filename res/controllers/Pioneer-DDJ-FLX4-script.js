@@ -46,6 +46,8 @@
 //      * Smart fader
 
 var PioneerDDJFLX4 = {};
+PioneerDDJFLX4.padFx2Active = [false, false];
+PioneerDDJFLX4.padFx2BlinkState = false;
 
 PioneerDDJFLX4.lights = {
     smartCfx: {
@@ -229,6 +231,7 @@ PioneerDDJFLX4.toggleLight = function(midiIn, active) {
 
 PioneerDDJFLX4.init = function() {
     PioneerDDJFLX4.padFxInit();
+
 
 
     engine.setValue("[Skin]", "active_fx_unit", 1);
@@ -734,6 +737,10 @@ PioneerDDJFLX4.padModeKeyPressed = function(_channel, _control, value, _status, 
     } else if (_control === 0x1E) {
         PioneerDDJFLX4.toggleLight(deck.padFX1Mode, true);
     } else if (_control === 0x6B) {
+        if (value > 0) {
+            const deckIndex = (_status === 0x90) ? 0 : 1;
+            PioneerDDJFLX4.padFx2Active[deckIndex] = !PioneerDDJFLX4.padFx2Active[deckIndex];
+        }
         PioneerDDJFLX4.toggleLight(deck.padFX2Mode, true);
     } else if (_control === 0x20) {
         PioneerDDJFLX4.toggleLight(deck.beatJumpMode, true);

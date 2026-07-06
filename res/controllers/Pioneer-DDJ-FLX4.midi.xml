@@ -2447,6 +2447,203 @@
                     <Script-Binding/>
                 </options>
             </control>
+
+            <control>
+                <description>PAD 5 (DECK1) PAD FX1 MODE - hold - Reverse Roll</description>
+                <group>[Channel1]</group>
+                <key>reverseroll</key>
+                <status>0x97</status>
+                <midino>0x14</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 5 (DECK2) PAD FX1 MODE - hold - Reverse Roll</description>
+                <group>[Channel2]</group>
+                <key>reverseroll</key>
+                <status>0x99</status>
+                <midino>0x14</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 1 (DECK1) PAD FX2 MODE - press - Slip Loop 0.125 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_0.125_activate</key>
+                <status>0x97</status>
+                <midino>0x50</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 2 (DECK1) PAD FX2 MODE - press - Slip Loop 0.25 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_0.25_activate</key>
+                <status>0x97</status>
+                <midino>0x51</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 3 (DECK1) PAD FX2 MODE - press - Slip Loop 0.5 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_0.5_activate</key>
+                <status>0x97</status>
+                <midino>0x52</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 4 (DECK1) PAD FX2 MODE - press - Slip Loop 1 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_1_activate</key>
+                <status>0x97</status>
+                <midino>0x53</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 5 (DECK1) PAD FX2 MODE - press - Slip Loop 2 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_2_activate</key>
+                <status>0x97</status>
+                <midino>0x54</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 6 (DECK1) PAD FX2 MODE - press - Slip Loop 4 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_4_activate</key>
+                <status>0x97</status>
+                <midino>0x55</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 7 (DECK1) PAD FX2 MODE - press - Slip Loop 8 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_8_activate</key>
+                <status>0x97</status>
+                <midino>0x56</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 8 (DECK1) PAD FX2 MODE - press - Slip Loop 16 beat(s)</description>
+                <group>[Channel1]</group>
+                <key>beatlooproll_16_activate</key>
+                <status>0x97</status>
+                <midino>0x57</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 1 (DECK2) PAD FX2 MODE - press - Slip Loop 0.125 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_0.125_activate</key>
+                <status>0x99</status>
+                <midino>0x50</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 2 (DECK2) PAD FX2 MODE - press - Slip Loop 0.25 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_0.25_activate</key>
+                <status>0x99</status>
+                <midino>0x51</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 3 (DECK2) PAD FX2 MODE - press - Slip Loop 0.5 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_0.5_activate</key>
+                <status>0x99</status>
+                <midino>0x52</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 4 (DECK2) PAD FX2 MODE - press - Slip Loop 1 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_1_activate</key>
+                <status>0x99</status>
+                <midino>0x53</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 5 (DECK2) PAD FX2 MODE - press - Slip Loop 2 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_2_activate</key>
+                <status>0x99</status>
+                <midino>0x54</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 6 (DECK2) PAD FX2 MODE - press - Slip Loop 4 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_4_activate</key>
+                <status>0x99</status>
+                <midino>0x55</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 7 (DECK2) PAD FX2 MODE - press - Slip Loop 8 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_8_activate</key>
+                <status>0x99</status>
+                <midino>0x56</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+
+            <control>
+                <description>PAD 8 (DECK2) PAD FX2 MODE - press - Slip Loop 16 beat(s)</description>
+                <group>[Channel2]</group>
+                <key>beatlooproll_16_activate</key>
+                <status>0x99</status>
+                <midino>0x57</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
 </controls>
         <outputs>
             <!-- PLAY -->
