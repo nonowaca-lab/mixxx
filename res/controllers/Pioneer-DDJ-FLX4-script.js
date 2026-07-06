@@ -924,7 +924,10 @@ PioneerDDJFLX4.padFxSyncSlot = function(slotNumber) {
 
     engine.makeConnection(src, "loaded_effect", function(value) {
         engine.setValue(dst, "loaded_effect", value);
+        PioneerDDJFLX4.padFxUpdateLed(slotNumber, value !== 0);
     });
+    // Reflect current state immediately at startup (not just on future changes)
+    PioneerDDJFLX4.padFxUpdateLed(slotNumber, engine.getValue(src, "loaded_effect") !== 0);
     engine.makeConnection(src, "meta", function(value) {
         engine.setValue(dst, "meta", value);
     });
@@ -933,6 +936,12 @@ PioneerDDJFLX4.padFxSyncSlot = function(slotNumber) {
             engine.setValue(dst, "parameter" + p, value);
         });
     }
+};
+
+PioneerDDJFLX4.padFxUpdateLed = function(slotNumber, isLoaded) {
+    const note = 0x10 + (slotNumber - 1);
+    midi.sendShortMsg(0x97, note, isLoaded ? 0x7F : 0x00);
+    midi.sendShortMsg(0x99, note, isLoaded ? 0x7F : 0x00);
 };
 
 PioneerDDJFLX4.padFxInit = function() {
