@@ -15,7 +15,9 @@ constexpr double kCenterDelayMs = (kMaxDelayMs - kMinDelayMs) / 2 + kMinDelayMs;
 constexpr double kMaxLfoWidthMs = kMaxDelayMs - kMinDelayMs;
 // using + 1.0 instead of ceil() for Mac OS
 constexpr SINT kBufferLenth = static_cast<SINT>(kMaxDelayMs + 1.0) * 96; // for 96 kHz
-constexpr double kMinLfoBeats = 1 / 4.0;
+// NOTE(pi-fork): widened to match Rekordbox-style range (1/32-32),
+// shared with Tremolo Rate for consistent Beat FX arrow stepping.
+constexpr double kMinLfoBeats = 1 / 32.0;
 constexpr double kMaxLfoBeats = 32.0;
 } // anonymous namespace
 

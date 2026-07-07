@@ -387,8 +387,12 @@ PioneerDDJFLX6.init = function() {
     engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
     engine.setValue("[EffectRack1_EffectUnit1]", "focused_effect", 1);
     engine.setValue("[EffectRack1_EffectUnit2]", "focused_effect", 1);
+    engine.setValue("[EffectRack1_EffectUnit1]", "mix", 1.0);
+    engine.setValue("[EffectRack1_EffectUnit2]", "mix", 1.0);
     engine.setValue("[Skin]", "active_fx_slot", 1);
     engine.setValue("[Skin]", "active_fx_unit", 1);
+
+    PioneerDDJFLX6.padFxInit();
 
     engine.makeConnection("[Channel1]", "vu_meter", PioneerDDJFLX6.vuMeterUpdate);
     engine.makeConnection("[Channel2]", "vu_meter", PioneerDDJFLX6.vuMeterUpdate);
@@ -447,21 +451,9 @@ PioneerDDJFLX6.init = function() {
     for (i = 1; i <= 3; i++) {
         engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + i +"]", "enabled", PioneerDDJFLX6.toggleFxLight);
         engine.makeConnection("[EffectRack1_EffectUnit2_Effect" + i +"]", "enabled", PioneerDDJFLX6.toggleFxLight);
-        // Rekordbox-style: keep each effect's "meta" superknob pinned at 100%.
-        // The relevant per-effect parameter will be driven separately by the
-        // Beat FX left/right arrows (not implemented yet).
-        engine.setParameter("[EffectRack1_EffectUnit1_Effect" + i + "]", "meta", 1.0);
-        engine.setParameter("[EffectRack1_EffectUnit2_Effect" + i + "]", "meta", 1.0);
-        (function(slotIndex) {
-            engine.makeConnection("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "loaded_effect",
-                function() {
-                    engine.setParameter("[EffectRack1_EffectUnit1_Effect" + slotIndex + "]", "meta", 1.0);
-                });
-            engine.makeConnection("[EffectRack1_EffectUnit2_Effect" + slotIndex + "]", "loaded_effect",
-                function() {
-                    engine.setParameter("[EffectRack1_EffectUnit2_Effect" + slotIndex + "]", "meta", 1.0);
-                });
-        })(i);
+        // LEVEL/DEPTH knob now controls meta directly (chosen per-effect via
+        // mouse link buttons). "mix" is pinned at 100% permanently instead,
+        // since the mouse-clickable mix knob in the FX menu is retired.
     }
     
 
@@ -680,9 +672,11 @@ PioneerDDJFLX6.focusedFxGroup = function() {
 };
 
 PioneerDDJFLX6.beatFxLevelDepthRotate = function(_channel, _control, value) {
-    // Rekordbox-style: this knob ONLY controls mix (wet/dry send level) of
-    // whichever FX unit (1 or 2) is currently active.
-    engine.setParameter(PioneerDDJFLX6.activeFxGroup(), "mix", value / 0x7F);
+    // This knob controls "meta" of the FOCUSED slot. Which real parameter
+    // meta links to (and whether inverted) is chosen per-effect with the
+    // mouse in the FX menu (Mixxx's native link-mode/invert buttons).
+    // "mix" is pinned at 100% permanently instead (see init()).
+    engine.setParameter(PioneerDDJFLX6.focusedFxGroup(), "meta", value / 0x7F);
 };
 
 // Cycles across BOTH FX units as one flat 6-slot sequence:
@@ -737,12 +731,29 @@ PioneerDDJFLX6.fxSlotSelected = function(_channel, control, value, status, group
 
 // Reserved for a future step: these will adjust the focused effect's
 // relevant parameter (Rekordbox-style), not switch effects. No-op for now.
+// Adjusts parameter1 of the focused FX slot (whichever unit is active)
+// in fixed steps on the normalized (0-1) scale. For Logarithmic/
+// LogarithmicInverse params spanning exactly 10 octaves (1/32 to 32,
+// e.g. Tremolo Rate, Flanger Speed), this naturally lands on clean
+// power-of-2 values every step: 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4, 8, 16, 32.
+PioneerDDJFLX6.kBeatFxParamStep = 1.0 / 10;
+
+PioneerDDJFLX6.adjustFocusedParameterBy = function(direction) {
+    const group = PioneerDDJFLX6.focusedFxGroup();
+    const current = engine.getParameter(group, "parameter1");
+    let next = current + (direction * PioneerDDJFLX6.kBeatFxParamStep);
+    next = Math.max(0, Math.min(1, next));
+    engine.setParameter(group, "parameter1", next);
+};
+
 PioneerDDJFLX6.beatFxLeftPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
+    PioneerDDJFLX6.adjustFocusedParameterBy(1);
 };
 
 PioneerDDJFLX6.beatFxRightPressed = function(_channel, _control, value) {
     if (value === 0) { return; }
+    PioneerDDJFLX6.adjustFocusedParameterBy(-1);
 };
 
 PioneerDDJFLX6.beatFxOnOffPressed = function(_channel, _control, value) {
@@ -1184,6 +1195,11 @@ PioneerDDJFLX6.stopMergeFx = function(side, group){
     this.stopLEDBlink(side == "L" ? 0xB4 : 0xB5,0x10);
     midi.sendShortMsg(side == "L" ? 0xB4 : 0xB5,0x10,0x7F);
     this.mergeFxEnabled[group] = false;
+    // NOTE(pi-fork): re-apply Smart CFX effect after chain preset restore
+    if (PioneerDDJFLX6.smartCfxActive) {
+        const fx = PioneerDDJFLX6.kSmartCfxEffects[PioneerDDJFLX6.smartCfxSelectedIndex];
+        PioneerDDJFLX6.smartCfxLoadEffect(fx.index);
+    }
 }
 
 PioneerDDJFLX6.mergeEffectSelectorPressed = function(channel, _control, value, _status, group) {
@@ -1540,4 +1556,101 @@ PioneerDDJFLX6.shutdown = function() {
 
     // stop the keepalive timer
     engine.stopTimer(PioneerDDJFLX6.keepAliveTimer);
+};
+
+
+// ============================================================
+// PAD FX (port FLX4 : 8 slots = Unit3 (Deck1) + Unit4 (Deck2))
+// Unit3 = master edite a la souris ; Unit4 le mirroir (effet +
+// meta + params). Enable independant par deck (hold).
+// ============================================================
+PioneerDDJFLX6.padFxSyncSlot = function(slotNumber) {
+    const src = "[EffectRack1_EffectUnit3_Effect" + slotNumber + "]";
+    const dst = "[EffectRack1_EffectUnit4_Effect" + slotNumber + "]";
+
+    engine.makeConnection(src, "loaded_effect", function(value) {
+        engine.setValue(dst, "loaded_effect", value);
+        PioneerDDJFLX6.padFxUpdateLed(slotNumber, value !== 0);
+    });
+    PioneerDDJFLX6.padFxUpdateLed(slotNumber, engine.getValue(src, "loaded_effect") !== 0);
+    engine.makeConnection(src, "meta", function(value) {
+        engine.setValue(dst, "meta", value);
+    });
+    for (let p = 1; p <= 3; p++) {
+        engine.makeConnection(src, "parameter" + p, function(value) {
+            engine.setValue(dst, "parameter" + p, value);
+        });
+    }
+};
+
+PioneerDDJFLX6.padFxUpdateLed = function(slotNumber, isLoaded) {
+    const note = 0x10 + (slotNumber - 1);
+    midi.sendShortMsg(0x97, note, isLoaded ? 0x7F : 0x00);
+    midi.sendShortMsg(0x99, note, isLoaded ? 0x7F : 0x00);
+};
+
+PioneerDDJFLX6.padFxInit = function() {
+    engine.setValue("[EffectRack1_EffectUnit3]", "group_[Channel1]_enable", 1);
+    engine.setValue("[EffectRack1_EffectUnit4]", "group_[Channel2]_enable", 1);
+    engine.setValue("[EffectRack1_EffectUnit3]", "mix", 1.0);
+    engine.setValue("[EffectRack1_EffectUnit4]", "mix", 1.0);
+    for (let slot = 1; slot <= 4; slot++) {
+        PioneerDDJFLX6.padFxSyncSlot(slot);
+    }
+};
+
+PioneerDDJFLX6.padFxTogglePressed = function(_channel, _control, value, _status, group) {
+    // Hold : actif tant que le pad est enfonce
+    engine.setValue(group, "enabled", value > 0 ? 1 : 0);
+};
+
+// ============================================================
+// SMART CFX (port FLX4, sur les boutons MERGE FX de la FLX6)
+// Press = toggle Filter <-> effet creatif (les 4 channels).
+// SHIFT+press (actif) = effet creatif suivant.
+// ============================================================
+PioneerDDJFLX6.kFilterEffectIndex = 17;
+PioneerDDJFLX6.kSmartCfxEffects = [
+    { name: "Phantom Echo", index: 18 },
+    { name: "Reflect Echo", index: 16 },
+    { name: "Mobius Echo",  index: 6  },
+    { name: "Vaporize",     index: 27 },
+    { name: "Noise Chop",   index: 15 },
+    { name: "Cyber Jet",    index: 23 },
+    { name: "Cyber Pitch",  index: 7  },
+    { name: "Twister",      index: 8  },
+];
+PioneerDDJFLX6.smartCfxActive = false;
+PioneerDDJFLX6.smartCfxSelectedIndex = 0;
+
+PioneerDDJFLX6.smartCfxLoadEffect = function(effectIndex) {
+    for (let ch = 1; ch <= 4; ch++) {
+        engine.setValue("[QuickEffectRack1_[Channel" + ch + "]_Effect1]", "loaded_effect", effectIndex);
+    }
+};
+
+PioneerDDJFLX6.smartCfxSetLed = function(on) {
+    midi.sendShortMsg(0x94, 0x2F, on ? 0x7F : 0x00);
+    midi.sendShortMsg(0x95, 0x2F, on ? 0x7F : 0x00);
+};
+
+PioneerDDJFLX6.smartCfxButtonPressed = function(_channel, _control, value) {
+    if (value === 0) { return; }
+    PioneerDDJFLX6.smartCfxActive = !PioneerDDJFLX6.smartCfxActive;
+    if (PioneerDDJFLX6.smartCfxActive) {
+        const fx = PioneerDDJFLX6.kSmartCfxEffects[PioneerDDJFLX6.smartCfxSelectedIndex];
+        PioneerDDJFLX6.smartCfxLoadEffect(fx.index);
+    } else {
+        PioneerDDJFLX6.smartCfxLoadEffect(PioneerDDJFLX6.kFilterEffectIndex);
+    }
+    PioneerDDJFLX6.smartCfxSetLed(PioneerDDJFLX6.smartCfxActive);
+};
+
+PioneerDDJFLX6.smartCfxShiftPressed = function(_channel, _control, value) {
+    if (value === 0) { return; }
+    if (!PioneerDDJFLX6.smartCfxActive) { return; }
+    PioneerDDJFLX6.smartCfxSelectedIndex =
+        (PioneerDDJFLX6.smartCfxSelectedIndex + 1) % PioneerDDJFLX6.kSmartCfxEffects.length;
+    const fx = PioneerDDJFLX6.kSmartCfxEffects[PioneerDDJFLX6.smartCfxSelectedIndex];
+    PioneerDDJFLX6.smartCfxLoadEffect(fx.index);
 };

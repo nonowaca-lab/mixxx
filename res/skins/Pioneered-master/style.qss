@@ -995,3 +995,48 @@ WBpmEditor QDoubleSpinBox,
   font-size: 14px;
   font-weight: bold;
 }
+
+/* FX menu: highlight the currently focused slot in the Beat FX unit */
+#FXSlotHeader[highlight="0"] {
+  padding: 1px;
+  border: 1px solid transparent;
+}
+#FXSlotHeader[highlight="1"] {
+  padding: 1px;
+  border: 1px solid #2d85cd;
+  border-radius: 2px;
+}
+
+/* FX menu: link-type and invert buttons next to each parameter knob */
+#FXLinkTypeBtn, #FXInvertBtn {
+  background-color: #32323c;
+  border: 1px solid #4a4a56;
+  border-radius: 2px;
+  color: #e5e6ea;
+  font-size: 9px;
+  font-weight: bold;
+  margin: 0px;
+  padding: 0px;
+}
+#FXLinkTypeBtn:hover, #FXInvertBtn:hover {
+  background-color: #45454f;
+}
+#FXInvertBtn[value="1"] {
+  background-color: #2d85cd;
+  border: 1px solid #2d85cd;
+  color: white;
+}
+
+/* SmartCFX floating popup - translucent, centered */
+#SmartCfxPopup {
+  qproperty-layoutAlignment: 'AlignHCenter';
+}
+#SmartCfxPopupLabel {
+  background-color: rgba(20, 20, 26, 180);
+  color: #e5e6ea;
+  border: 1px solid rgba(45, 133, 205, 180);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 4px 16px;
+}
